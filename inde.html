@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiHub — English Vocabulary & Class Access</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-2: #0d9488;
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #192540;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #263554;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --accent-text: #08111e;
+      --danger: #f87171;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn, .auth-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    nav button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    nav button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 24px auto 44px;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    input[type="search"]:focus, input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .section {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 21px;
+    }
+
+    .count-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(13, 148, 136, 0.14);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 15px;
+      margin-top: 16px;
+    }
+
+    .item-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-visual {
+      width: 100%;
+      height: 104px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(13, 148, 136, 0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .term {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      white-space: nowrap;
+    }
+
+    .meaning {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .example {
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .speak-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: var(--surface-2);
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .box-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn {
+      margin-top: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-sec {
+      margin-top: 14px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .muted {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .code-pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>LexiHub — English Vocabulary</h1>
+        <p>Words • Idioms • Collocations • Phrasal Verbs • Irregular Verbs</p>
+      </div>
+      <div class="top-actions">
+        <span class="auth-chip" id="sessionChip">Guest</span>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Moon</span>
+        </button>
+      </div>
+    </div>
+
+    <nav>
+      <button class="active" onclick="openTab('words', this)">Words</button>
+      <button onclick="openTab('idioms', this)">Idioms</button>
+      <button onclick="openTab('collocations', this)">Collocations</button>
+      <button onclick="openTab('phrasals', this)">Phrasal Verbs</button>
+      <button onclick="openTab('irregulars', this)">Irregular Verbs Table</button>
+      <button onclick="openTab('auth', this)">Login / Sign Up</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <input
+      type="search"
+      id="searchInput"
+      oninput="renderAll()"
+      placeholder="Search word, idiom, collocation, phrasal verb or Uzbek meaning..."
+    />
+  </div>
+
+  <!-- 1. WORDS -->
+  <section id="words" class="section active">
+    <div class="sec-head">
+      <h2>Words (Common & IELTS / Academic)</h2>
+      <span class="count-badge" id="wordsCount">0 items</span>
+    </div>
+    <div id="wordsList" class="grid-cards"></div>
+  </section>
+
+  <!-- 2. IDIOMS -->
+  <section id="idioms" class="section">
+    <div class="sec-head">
+      <h2>Idioms (Idiomalar)</h2>
+      <span class="count-badge" id="idiomsCount">0 items</span>
+    </div>
+    <div id="idiomsList" class="grid-cards"></div>
+  </section>
+
+  <!-- 3. COLLOCATIONS -->
+  <section id="collocations" class="section">
+    <div class="sec-head">
+      <h2>Collocations (Tabiiy so‘z birikmalari)</h2>
+      <span class="count-badge" id="collocationsCount">0 items</span>
+    </div>
+    <div id="collocationsList" class="grid-cards"></div>
+  </section>
+
+  <!-- 4. PHRASAL VERBS -->
+  <section id="phrasals" class="section">
+    <div class="sec-head">
+      <h2>Phrasal Verbs (Frazeologik fe’llar)</h2>
+      <span class="count-badge" id="phrasalsCount">0 items</span>
+    </div>
+    <div id="phrasalsList" class="grid-cards"></div>
+  </section>
+
+  <!-- 5. IRREGULAR VERBS TABLE -->
+  <section id="irregulars" class="section">
+    <div class="sec-head">
+      <h2>Irregular Verbs Table (Noto‘g‘ri fe’llar jadvali)</h2>
+      <span class="count-badge" id="irregularsCount">0 verbs</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Base (V1)</th>
+            <th>Past Simple (V2)</th>
+            <th>Past Participle (V3)</th>
+            <th>Ma’nosi</th>
+            <th>Pronunciation</th>
+          </tr>
+        </thead>
+        <tbody id="irregularsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. LOGIN / SIGN UP -->
+  <section id="auth" class="section">
+    <h2>Login / Sign Up (Registration)</h2>
+    <p class="muted">
+      Saytdan hamma foydalanishi mumkin. Sinfdoshlaringiz email yozishni xohlamasa, siz bergan <strong>maxfiy sinf kodi</strong> bilan kirishi mumkin — kimga qaysi kodni berganingizni va kim kirganini o‘zingiz ko‘rib turasiz.
+    </p>
+
+    <div id="activeUserBox" class="box-card" style="display:none; margin-bottom:16px;"></div>
+
+    <div class="auth-grid">
+      <div class="box-card">
+        <h3>Sinfdosh kodi bilan kirish (Emailsiz)</h3>
+        <p class="muted">Faqat sinfdoshingizga bergan shaxsiy maxfiy kodingizni kiriting.</p>
+
+        <label>Maxfiy kod (Secret Class Code)</label>
+        <input type="text" id="secretCodeInput" placeholder="Masalan: 802-NAZOKAT" />
+
+        <label>Ismingiz (ixtiyoriy)</label>
+        <input type="text" id="secretNickInput" placeholder="Masalan: Nazokat" />
+
+        <button class="btn" onclick="loginWithSecretCode()">Kod bilan kirish</button>
+        <div id="secretCodeFeedback"></div>
+      </div>
+
+      <div class="box-card">
+        <h3>Email orqali Sign Up / Login</h3>
+        <label>Full Name (Ism-familiya)</label>
+        <input type="text" id="regName" placeholder="Masalan: Jasur Karimov" />
+
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="student@example.com" />
+
+        <label>Password (Parol)</label>
+        <input type="password" id="regPass" placeholder="Kamida 4 belgi" />
+
+        <button class="btn" onclick="signUpEmail()">Sign Up (Email)</button>
+        <button class="btn-sec" onclick="loginEmail()">Login (Email)</button>
+        <button class="btn-sec" onclick="logoutSession()">Logout</button>
+        <div id="emailAuthFeedback"></div>
+      </div>
+    </div>
+
+    <div class="box-card" style="margin-top:18px;">
+      <h3>Sinfdoshlar nazorati (Sizning boshqaruv panelingiz)</h3>
+      <p class="muted">
+        Admin kalitini kiriting — sinfdoshlaringiz kodlari, kim qachon kirgani va email orqali ro‘yxatdan o‘tganlarni ko‘rasiz.
+      </p>
+
+      <label>Admin Kaliti</label>
+      <input type="password" id="adminKeyInput" placeholder="Standart kalit: ALX802" />
+      <button class="btn" onclick="unlockOwnerPanel()">Panelni ochish</button>
+
+      <div id="ownerPanelArea" style="display:none; margin-top:14px;">
+        <label>Yangi maxfiy kod yaratish</label>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-top:6px;">
+          <input type="text" id="newSecretCode" placeholder="Kod (masalan: 802-SHAHRIZODA)" style="margin-top:0;" />
+          <input type="text" id="newCodeOwnerHint" placeholder="Kim uchun? (masalan: Shahrizoda)" style="margin-top:0;" />
+          <button class="btn" style="margin-top:0;" onclick="createSecretCode()">Kod qo‘shish</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Maxfiy kod</th>
+                <th>Kim uchun belgilangan</th>
+                <th>Holati</th>
+                <th>Kirgan foydalanuvchi / Vaqti</th>
+              </tr>
+            </thead>
+            <tbody id="secretCodesTableBody"></tbody>
+          </table>
+        </div>
+
+        <h3>Email bilan ro‘yxatdan o‘tganlar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ism-familiya</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody id="emailUsersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const ADMIN_KEY = "ALX802";
+
+  const INITIAL_SECRET_CODES = [
+    { code: "802-NAZOKAT", assignedTo: "Nazokat", used: false, usedBy: "", usedAt: "" },
+    { code: "802-MEHRANGIZ", assignedTo: "Mehrangiz", used: false, usedBy: "", usedAt: "" },
+    { code: "802-SHAHRIZODA", assignedTo: "Shahrizoda", used: false, usedBy: "", usedAt: "" }
+  ];
+
+  const RAW_WORDS = [
+    { term: "ability", tag: "Common Word", emoji: "⚡", meaning: "qobiliyat", example: "She has the ability to solve complex problems quickly." },
+    { term: "accept", tag: "Common Word", emoji: "✅", meaning: "qabul qilmoq", example: "Please accept my sincere thanks for your help." },
+    { term: "according to", tag: "Common Word", emoji: "📌", meaning: "...ga ko‘ra", example: "According to the report, results improved this term." },
+    { term: "account", tag: "Common Word", emoji: "🧾", meaning: "hisob, sabab", example: "Every detail was taken into account before deciding." },
+    { term: "achieve", tag: "Common Word", emoji: "🏆", meaning: "erishmoq", example: "Consistent effort helps you achieve high goals." },
+    { term: "acquire", tag: "Common Word", emoji: "📘", meaning: "egallamoq, olmoq", example: "Students acquire strong vocabulary through daily reading." },
+    { term: "activity", tag: "Common Word", emoji: "🏃", meaning: "faoliyat, mashg‘ulot", example: "Group study is a useful learning activity." },
+    { term: "actually", tag: "Common Word", emoji: "💬", meaning: "aslida, rostdan ham", example: "The test was actually easier than we expected." },
+    { term: "advantage", tag: "Common Word", emoji: "🚀", meaning: "afzallik, ustunlik", example: "Starting early gives you a clear advantage." },
+    { term: "affect", tag: "Common Word", emoji: "🌊", meaning: "ta’sir qilmoq", example: "Good sleep positively affects your memory." },
+    { term: "allow", tag: "Common Word", emoji: "🔓", meaning: "ruxsat bermoq, imkon bermoq", example: "Practice tests allow you to spot weak topics." },
+    { term: "almost", tag: "Common Word", emoji: "⏳", meaning: "deyarli", example: "We have almost finished reviewing the chapter." },
+    { term: "although", tag: "Common Word", emoji: "🔄", meaning: "garchi, -sa ham", example: "Although the topic is tough, it becomes clear with practice." },
+    { term: "amount", tag: "Common Word", emoji: "📊", meaning: "miqdor, hajm", example: "A small amount of daily review goes a long way." },
+    { term: "analysis", tag: "Common Word", emoji: "🔬", meaning: "tahlil", example: "Error analysis helps prevent repeating mistakes." },
+    { term: "approach", tag: "Common Word", emoji: "🧭", meaning: "yondashuv, yaqinlashmoq", example: "Try a step-by-step approach to difficult tasks." },
+    { term: "appropriate", tag: "Common Word", emoji: "✔️", meaning: "mos, o‘rinli", example: "Choose appropriate vocabulary for formal writing." },
+    { term: "area", tag: "Common Word", emoji: "🗺️", meaning: "soha, hudud", example: "Reading comprehension is an area to practice weekly." },
+    { term: "argue", tag: "Common Word", emoji: "🗣️", meaning: "bahslashmoq, dalil keltirmoq", example: "Writers argue their points with clear examples." },
+    { term: "assume", tag: "Common Word", emoji: "🤔", meaning: "faraz qilmoq", example: "Do not assume an answer without checking the rule." },
+    { term: "attempt", tag: "Common Word", emoji: "🎯", meaning: "urinish, harakat qilmoq", example: "Every attempt teaches you something useful." },
+    { term: "available", tag: "Common Word", emoji: "📂", meaning: "mavjud, bo‘sh", example: "Extra practice sheets are available in this section." },
+    { term: "avoid", tag: "Common Word", emoji: "🛡️", meaning: "qochmoq, oldini olmoq", example: "Reviewing rules helps avoid careless errors." },
+    { term: "aware", tag: "Common Word", emoji: "👁️", meaning: "xabardor, biladigan", example: "Be aware of time limits during exams." },
+    { term: "behavior", tag: "Common Word", emoji: "🧩", meaning: "xulq-atvor", example: "Small daily habits shape long-term behavior." },
+    { term: "benefit", tag: "Common Word", emoji: "🌟", meaning: "foyda, naf", example: "Active recall brings a major learning benefit." },
+    { term: "capable", tag: "Common Word", emoji: "💪", meaning: "qodir, layoqatli", example: "You are capable of mastering this material." },
+    { term: "cause", tag: "Common Word", emoji: "⚡", meaning: "sabab, sabab bo‘lmoq", example: "Lack of sleep can cause poor concentration." },
+    { term: "certain", tag: "Common Word", emoji: "🔒", meaning: "aniq, ishonchli, ayrim", example: "Make certain you understand the question first." },
+    { term: "challenge", tag: "Common Word", emoji: "⛰️", meaning: "qiyinchilik, muammo", example: "Every challenge is a chance to grow stronger." },
+    { term: "choice", tag: "Common Word", emoji: "🔀", meaning: "tanlov", example: "Choosing steady habits is a smart choice." },
+    { term: "claim", tag: "Common Word", emoji: "📣", meaning: "da’vo qilmoq, tasdiqlamoq", example: "The author supports each claim with evidence." },
+    { term: "community", tag: "Common Word", emoji: "🤝", meaning: "jamoa, hamjamiyat", example: "A study community keeps everyone motivated." },
+    { term: "compare", tag: "Common Word", emoji: "⚖️", meaning: "solishtirmoq", example: "Compare your current notes with earlier ones." },
+    { term: "complete", tag: "Common Word", emoji: "🏁", meaning: "to‘liq, yakunlamoq", example: "Complete the set before checking the answers." },
+    { term: "concern", tag: "Common Word", emoji: "💭", meaning: "tashvish, xavotir", example: "Time management is a common student concern." },
+    { term: "condition", tag: "Common Word", emoji: "⚙️", meaning: "holat, shart", example: "Read every condition carefully before solving." },
+    { term: "consider", tag: "Common Word", emoji: "🧐", meaning: "ko‘rib chiqmoq, hisoblamoq", example: "Consider all options before choosing one." },
+    { term: "consistent", tag: "Common Word", emoji: "🔁", meaning: "izchil, barqaror", example: "Consistent study beats last-minute cramming." },
+    { term: "contain", tag: "Common Word", emoji: "📦", meaning: "o‘z ichiga olmoq", example: "This list contains high-frequency words." },
+    { term: "contribute", tag: "Common Word", emoji: "🌱", meaning: "hissa qo‘shmoq", example: "Focused practice contributes to higher scores." },
+    { term: "control", tag: "Common Word", emoji: "🎛️", meaning: "nazorat, boshqaruv", example: "Stay calm to keep control over your pace." },
+    { term: "create", tag: "Common Word", emoji: "✨", meaning: "yaratmoq", example: "Create your own example sentences for new words." },
+    { term: "data", tag: "Common Word", emoji: "📈", meaning: "ma’lumotlar", example: "The chart shows clear data from recent tests." },
+    { term: "decision", tag: "Common Word", emoji: "🧠", meaning: "qaror", example: "A calm mind helps you make a clear decision." },
+    { term: "decrease", tag: "Common Word", emoji: "📉", meaning: "kamaymoq, kamayish", example: "Mistakes decrease as you practice regularly." },
+    { term: "describe", tag: "Common Word", emoji: "✍️", meaning: "tasvirlamoq", example: "Describe the main trend in two clear sentences." },
+    { term: "difference", tag: "Common Word", emoji: "🔍", meaning: "farq", example: "Notice the difference in meaning between the two words." },
+    { term: "demand", tag: "Common Word", emoji: "🔥", meaning: "talab", example: "Strong communication skills are in high demand." },
+    { term: "develop", tag: "Common Word", emoji: "🌿", meaning: "rivojlantirmoq", example: "Develop a habit of reviewing notes every evening." },
+    { term: "essential", tag: "Common Word", emoji: "⭐", meaning: "muhim, zarur", example: "Core vocabulary is essential for clear expression." },
+    { term: "provide", tag: "Common Word", emoji: "🎁", meaning: "ta’minlamoq, bermoq", example: "Examples provide context for unfamiliar words." },
+    { term: "improve", tag: "Common Word", emoji: "⬆️", meaning: "yaxshilamoq", example: "Targeted practice will improve your accuracy." },
+    { term: "require", tag: "Common Word", emoji: "📋", meaning: "talab qilmoq", example: "Good results require patience and discipline." },
+    { term: "influence", tag: "Common Word", emoji: "🧲", meaning: "ta’sir, ta’sir qilmoq", example: "Daily reading strongly influences writing style." },
+    { term: "experience", tag: "Common Word", emoji: "🧳", meaning: "tajriba, boshdan kechirmoq", example: "Learning from experience builds confidence." },
+    { term: "reliable", tag: "Common Word", emoji: "🛡️", meaning: "ishonchli", example: "Use reliable sources when studying new terms." },
+    { term: "efficient", tag: "Common Word", emoji: "⚙️", meaning: "samarali", example: "Spaced repetition is an efficient study method." },
+    { term: "prevent", tag: "Common Word", emoji: "🛑", meaning: "oldini olmoq", example: "Double-checking helps prevent simple slips." },
+    { term: "maintain", tag: "Common Word", emoji: "🧱", meaning: "saqlab qolmoq, qo‘llab-quvvatlamoq", example: "Maintain a steady routine even on busy days." },
+    { term: "aberration", tag: "IELTS / Academic", emoji: "🌀", meaning: "me’yordan chetga chiqish", example: "That low score was an aberration from her usual results." },
+    { term: "abut", tag: "IELTS / Academic", emoji: "🧱", meaning: "tutashgan bo‘lmoq, chegaradosh bo‘lmoq", example: "The school garden abuts the quiet park." },
+    { term: "acumen", tag: "IELTS / Academic", emoji: "🦉", meaning: "ziyraklik, tez fahmlash", example: "Analytical acumen helps spot patterns in complex data." },
+    { term: "adverse", tag: "IELTS / Academic", emoji: "⛈️", meaning: "noqulay, salbiy", example: "Lack of sleep can have an adverse effect on focus." },
+    { term: "alleviate", tag: "IELTS / Academic", emoji: "🕊️", meaning: "yengillashtirmoq", example: "Planning ahead alleviates exam-week stress." },
+    { term: "ambiguous", tag: "IELTS / Academic", emoji: "🔀", meaning: "noaniq, ikki xil ma’noli", example: "Avoid ambiguous phrasing in formal essays." },
+    { term: "ameliorate", tag: "IELTS / Academic", emoji: "🛠️", meaning: "yaxshilamoq, tuzatmoq", example: "Targeted feedback can ameliorate weak writing habits." },
+    { term: "anomaly", tag: "IELTS / Academic", emoji: "🔭", meaning: "anomaliya, g‘ayrioddiy holat", example: "Researchers examined the anomaly in the dataset." },
+    { term: "antithetical", tag: "IELTS / Academic", emoji: "⚔️", meaning: "mutlaqo zid", example: "Rushing is antithetical to careful problem solving." },
+    { term: "arbitrary", tag: "IELTS / Academic", emoji: "🎲", meaning: "o‘zboshimcha, tasodifiy", example: "Do not set arbitrary rules without a clear reason." },
+    { term: "articulate", tag: "IELTS / Academic", emoji: "🎤", meaning: "aniq va ravon ifodalamoq", example: "She can articulate complex ideas clearly and calmly." },
+    { term: "aspire", tag: "IELTS / Academic", emoji: "🏔️", meaning: "intilmoq, yuksak maqsad qo‘ymoq", example: "Many students aspire to reach high academic standards." },
+    { term: "augment", tag: "IELTS / Academic", emoji: "➕", meaning: "ko‘paytirmoq, boyitmoq", example: "Reading articles augments your academic word bank." },
+    { term: "austere", tag: "IELTS / Academic", emoji: "🏛️", meaning: "sodda, qattiq, tejamkor", example: "The study room had an austere, distraction-free design." },
+    { term: "bolster", tag: "IELTS / Academic", emoji: "🛡️", meaning: "mustahkamlamoq, qo‘llab-quvvatlamoq", example: "Strong evidence bolsters an essay argument." },
+    { term: "buoyant", tag: "IELTS / Academic", emoji: "🎈", meaning: "ko‘tarinki, o‘suvchi (iqtisod/kayfiyat)", example: "A buoyant mood makes learning much smoother." },
+    { term: "candor", tag: "IELTS / Academic", emoji: "💎", meaning: "ochiqlik, samimiylik", example: "Honest candor helps teammates solve problems faster." },
+    { term: "catalyst", tag: "IELTS / Academic", emoji: "🔥", meaning: "turtki, tezlatuvchi omil", example: "A good mentor can be a catalyst for rapid progress." },
+    { term: "coalesce", tag: "IELTS / Academic", emoji: "🧲", meaning: "birlashmoq, qo‘shilmoq", example: "Separate ideas coalesced into a strong project plan." },
+    { term: "coherent", tag: "IELTS / Academic", emoji: "🔗", meaning: "mantiqiy bog‘langan, izchil", example: "A coherent paragraph connects every sentence smoothly." },
+    { term: "commensurate", tag: "IELTS / Academic", emoji: "⚖️", meaning: "mutanosib, mos keladigan", example: "Results are often commensurate with consistent effort." },
+    { term: "compelling", tag: "IELTS / Academic", emoji: "💡", meaning: "ishonchli, kuchli dalilli", example: "She presented a compelling reason for the change." },
+    { term: "comprehensive", tag: "IELTS / Academic", emoji: "📚", meaning: "keng qamrovli", example: "We created a comprehensive review guide for the term." },
+    { term: "conducive", tag: "IELTS / Academic", emoji: "🌤️", meaning: "qulay sharoit yaratadigan", example: "A quiet desk is conducive to deep concentration." },
+    { term: "conjecture", tag: "IELTS / Academic", emoji: "🔮", meaning: "taxmin, faraz", example: "Test your conjecture with concrete examples." },
+    { term: "consensus", tag: "IELTS / Academic", emoji: "🤝", meaning: "umumiy kelishuv, yakdillik", example: "The group reached a consensus on the schedule." },
+    { term: "conspicuous", tag: "IELTS / Academic", emoji: "🚨", meaning: "ko‘zga tashlanadigan, yaqqol", example: "The error was conspicuous once we read it aloud." },
+    { term: "constrain", tag: "IELTS / Academic", emoji: "⏳", meaning: "cheklamoq, majburlamoq", example: "Limited time can constrain how many drafts you write." },
+    { term: "correlate", tag: "IELTS / Academic", emoji: "📊", meaning: "o‘zaro bog‘liq bo‘lmoq", example: "Regular practice often correlates with steady improvement." },
+    { term: "corroborate", tag: "IELTS / Academic", emoji: "📜", meaning: "tasdiqlamoq, isbotlamoq", example: "Additional data corroborated the initial finding." },
+    { term: "culminate", tag: "IELTS / Academic", emoji: "🏔️", meaning: "yakunlanmoq, cho‘qqisiga chiqmoq", example: "Weeks of preparation culminated in a strong presentation." },
+    { term: "curtail", tag: "IELTS / Academic", emoji: "✂️", meaning: "qisqartirmoq, cheklamoq", example: "Curtailed screen time helps improve focus." },
+    { term: "dearth", tag: "IELTS / Academic", emoji: "🌵", meaning: "tanqislik, kamlik", example: "There is no dearth of free practice resources online." },
+    { term: "debilitate", tag: "IELTS / Academic", emoji: "🪫", meaning: "kuchsizlantirmoq, zaiflashtirmoq", example: "Chronic fatigue can debilitate daily productivity." },
+    { term: "decisive", tag: "IELTS / Academic", emoji: "⚡", meaning: "hal qiluvchi, qat’iy", example: "Careful review played a decisive role in the outcome." },
+    { term: "deem", tag: "IELTS / Academic", emoji: "⚖️", meaning: "deb hisoblamoq", example: "Teachers deem clear reasoning essential in solutions." },
+    { term: "deplete", tag: "IELTS / Academic", emoji: "🔋", meaning: "tugatmoq, kamaytirib yubormoq", example: "Studying without breaks can deplete your energy." },
+    { term: "detrimental", tag: "IELTS / Academic", emoji: "⚠️", meaning: "zararli, salbiy ta’sir ko‘rsatadigan", example: "Procrastination is detrimental to exam readiness." },
+    { term: "dichotomy", tag: "IELTS / Academic", emoji: "🌗", meaning: "ikkiga bo‘linish, qarama-qarshilik", example: "There is often a dichotomy between theory and practice." },
+    { term: "deter", tag: "IELTS / Academic", emoji: "🛑", meaning: "to‘xtatib qolmoq, qaytarib qolmoq", example: "Difficulty should not deter you from trying." },
+    { term: "discrepancy", tag: "IELTS / Academic", emoji: "🔎", meaning: "tafovut, mos kelmaslik", example: "Check the numbers to find any discrepancy." },
+    { term: "disparate", tag: "IELTS / Academic", emoji: "🧩", meaning: "tubdan farq qiladigan", example: "They combined disparate ideas into one clear plan." },
+    { term: "disseminate", tag: "IELTS / Academic", emoji: "📡", meaning: "tarqatmoq (axborot, bilim)", example: "Helpful notes should be disseminated to classmates." },
+    { term: "dwindle", tag: "IELTS / Academic", emoji: "📉", meaning: "kamayib bormoq, so‘nmoq", example: "Doubt dwindles as your understanding grows." },
+    { term: "efficacy", tag: "IELTS / Academic", emoji: "🧪", meaning: "samaradorlik (ta’sir kuchi)", example: "The study tested the efficacy of short daily sessions." },
+    { term: "elicit", tag: "IELTS / Academic", emoji: "💬", meaning: "keltirib chiqarmoq, tortib olmoq (javob/reaksiya)", example: "Good questions elicit thoughtful answers." },
+    { term: "emulate", tag: "IELTS / Academic", emoji: "🌟", meaning: "taqlid qilmoq, o‘rnak olmoq", example: "Students often emulate disciplined top learners." },
+    { term: "endemic", tag: "IELTS / Academic", emoji: "📍", meaning: "muayyan joyga xos, keng tarqalgan", example: "Certain dialects are endemic to specific regions." },
+    { term: "engender", tag: "IELTS / Academic", emoji: "🌱", meaning: "tug‘dirmoq, yuzaga keltirmoq", example: "Clear goals can engender lasting motivation." },
+    { term: "enhance", tag: "IELTS / Academic", emoji: "✨", meaning: "oshirmoq, yaxshilamoq", example: "Summarizing notes enhances long-term recall." },
+    { term: "ephemeral", tag: "IELTS / Academic", emoji: "🍃", meaning: "o‘tkinchi, qisqa umrli", example: "Crammed facts are often ephemeral without review." },
+    { term: "exacerbate", tag: "IELTS / Academic", emoji: "🌡️", meaning: "vaziyatni yanada og‘irlashtirmoq", example: "Ignoring small gaps can exacerbate problems later." },
+    { term: "feasible", tag: "IELTS / Academic", emoji: "✅", meaning: "amalga oshirish mumkin bo‘lgan", example: "Set a feasible daily study target you can keep." },
+    { term: "fluctuate", tag: "IELTS / Academic", emoji: "〰️", meaning: "tebranmoq, o‘zgarib turmoq", example: "Practice scores can fluctuate before stabilizing." },
+    { term: "inevitable", tag: "IELTS / Academic", emoji: "⏳", meaning: "muqarrar, qochib bo‘lmaydigan", example: "Occasional mistakes are inevitable when learning." },
+    { term: "mitigate", tag: "IELTS / Academic", emoji: "🛡️", meaning: "yumshatmoq, kamaytirmoq", example: "Early preparation mitigates exam pressure." },
+    { term: "precedented / unprecedented", tag: "IELTS / Academic", emoji: "🌐", meaning: "avval kuzatilgan / misli ko‘rilmagan", example: "The pace of digital learning is unprecedented." },
+    { term: "proliferate", tag: "IELTS / Academic", emoji: "🌿", meaning: "tez ko‘paymoq, keng tarqalmoq", example: "Educational apps have proliferated in recent years." },
+    { term: "substantial", tag: "IELTS / Academic", emoji: "📦", meaning: "sezilarli, katta hajmli", example: "She made substantial progress over the term." },
+    { term: "sustainable", tag: "IELTS / Academic", emoji: "♻️", meaning: "barqaror, uzoq muddatli", example: "Sustainable habits work better than extreme sprints." },
+    { term: "ubiquitous", tag: "IELTS / Academic", emoji: "🌍", meaning: "hamma joyda uchraydigan, keng tarqalgan", example: "Smartphones have become ubiquitous in daily life." },
+
+    /* 3-To'plam: Common Words */
+    { term: "accurate", tag: "Common Word", emoji: "🎯", meaning: "aniq, to‘g‘ri", example: "Accurate notes make exam revision much easier." },
+    { term: "adapt", tag: "Common Word", emoji: "🔄", meaning: "moslashmoq, moslashtirmoq", example: "Good learners adapt quickly to new study methods." },
+    { term: "additional", tag: "Common Word", emoji: "➕", meaning: "qo‘shimcha", example: "We practiced additional problems over the weekend." },
+    { term: "admit", tag: "Common Word", emoji: "🗣️", meaning: "tan olmoq, qabul qilmoq", example: "He admitted that the first draft needed revision." },
+    { term: "affective", tag: "Common Word", emoji: "💛", meaning: "hissiyotga bog‘liq", example: "Motivation plays an affective role in language learning." },
+    { term: "alternative", tag: "Common Word", emoji: "🔀", meaning: "muqobil variant", example: "Try an alternative explanation if the first feels unclear." },
+    { term: "announce", tag: "Common Word", emoji: "📢", meaning: "e’lon qilmoq", example: "The teacher announced the schedule for next week." },
+    { term: "annual", tag: "Common Word", emoji: "📅", meaning: "yillik", example: "The school hosts an annual science and IT showcase." },
+    { term: "apparent", tag: "Common Word", emoji: "👁️", meaning: "yaqqol, ravshan", example: "The improvement in her writing was immediately apparent." },
+    { term: "apply", tag: "Common Word", emoji: "🛠️", meaning: "qo‘llamoq, murojaat qilmoq", example: "Apply each new word in a sentence right away." },
+    { term: "appoint", tag: "Common Word", emoji: "📌", meaning: "tayinlamoq (lavozimga)", example: "She was appointed team lead for the project." },
+    { term: "appreciate", tag: "Common Word", emoji: "🙏", meaning: "qadrlamoq, minnatdor bo‘lmoq", example: "We appreciate everyone who shared helpful notes." },
+    { term: "approve", tag: "Common Word", emoji: "👍", meaning: "ma’qullamoq, tasdiqlamoq", example: "The mentor approved our plan for the event." },
+    { term: "arise", tag: "Common Word", emoji: "🌅", meaning: "paydo bo‘lmoq", example: "New questions often arise during deep practice." },
+    { term: "arrange", tag: "Common Word", emoji: "🗂️", meaning: "tashkil qilmoq, tartibga solmoq", example: "Arrange your flashcards by topic and difficulty." },
+    { term: "assess", tag: "Common Word", emoji: "📝", meaning: "baholamoq, tekshirmoq", example: "Practice quizzes help assess what you know best." },
+    { term: "assign", tag: "Common Word", emoji: "📋", meaning: "tayinlamoq, ajratmoq", example: "Each member was assigned a clear section to prepare." },
+    { term: "assist", tag: "Common Word", emoji: "🤝", meaning: "yordam bermoq, ko‘maklashmoq", example: "Older students assisted younger ones with basics." },
+    { term: "associate", tag: "Common Word", emoji: "🔗", meaning: "bog‘lamoq, hamkorlik qilmoq", example: "Associate new vocabulary with vivid mental images." },
+    { term: "attach", tag: "Common Word", emoji: "📎", meaning: "biriktirmoq, ilova qilmoq", example: "Please attach the reference sheet to your message." },
+    { term: "attract", tag: "Common Word", emoji: "🧲", meaning: "jalb qilmoq", example: "Interactive quizzes attract strong participation." },
+    { term: "authority", tag: "Common Word", emoji: "🏛️", meaning: "hokimiyat, vakolat, mutaxassis", example: "Check official guides from a reliable authority." },
+    { term: "average", tag: "Common Word", emoji: "📊", meaning: "o‘rtacha ko‘rsatkich", example: "Her average score rose steadily this term." },
+    { term: "award", tag: "Common Word", emoji: "🏅", meaning: "mukofot, mukofotlamoq", example: "He received an award for consistent effort." },
+    { term: "background", tag: "Common Word", emoji: "🧭", meaning: "kelib chiqish, tajriba, fon", example: "A solid background in basics makes advanced topics easier." },
+    { term: "balance", tag: "Common Word", emoji: "⚖️", meaning: "muvozanat, qoldiq", example: "Keep a healthy balance between study and rest." },
+    { term: "barrier", tag: "Common Word", emoji: "🚧", meaning: "to‘siq, g‘ov", example: "Practice helps overcome the fear of speaking as a barrier." },
+    { term: "basis", tag: "Common Word", emoji: "🧱", meaning: "asos, negiz", example: "Strong fundamentals form the basis of mastery." },
+    { term: "belief", tag: "Common Word", emoji: "💡", meaning: "ishonch, e’tiqod", example: "Belief in steady progress keeps you moving forward." },
+    { term: "belong", tag: "Common Word", emoji: "📍", meaning: "tegishli bo‘lmoq", example: "These notes belong in the exam review folder." },
+    { term: "beyond", tag: "Common Word", emoji: "🌌", meaning: "...dan tashqarida, ortida", example: "Aim beyond minimum passing scores." },
+    { term: "blame", tag: "Common Word", emoji: "🔎", meaning: "ayblamoq, ayb", example: "Instead of blaming difficulty, examine the exact step." },
+    { term: "boost", tag: "Common Word", emoji: "🚀", meaning: "ko‘tarmoq, kuchaytirmoq", example: "Timed drills can boost your reading speed." },
+    { term: "broad", tag: "Common Word", emoji: "🌐", meaning: "keng, batafsil", example: "Build a broad vocabulary across multiple topics." },
+    { term: "budget", tag: "Common Word", emoji: "💼", meaning: "byudjet, mablag‘", example: "Plan your time like a careful budget." },
+    { term: "burden", tag: "Common Word", emoji: "🎒", meaning: "yuk, og‘irlik", example: "Breaking tasks into small steps lightens the burden." },
+    { term: "calculate", tag: "Common Word", emoji: "🧮", meaning: "hisoblamoq", example: "Calculate the exact time needed for each section." },
+    { term: "campaign", tag: "Common Word", emoji: "📣", meaning: "kampaniya, targ‘ibot", example: "The class launched a reading campaign this month." },
+    { term: "capacity", tag: "Common Word", emoji: "🧠", meaning: "sig‘im, imkoniyat, quvvat", example: "Focused practice expands your problem-solving capacity." },
+    { term: "capture", tag: "Common Word", emoji: "📸", meaning: "qo‘lga kiritmoq, aks ettirmoq", example: "Write down key ideas to capture the main point." },
+    { term: "category", tag: "Common Word", emoji: "🏷️", meaning: "turkum, toifa", example: "Group idioms into a separate category for review." },
+    { term: "cease", tag: "Common Word", emoji: "⏹️", meaning: "to‘xtatmoq, bas qilmoq", example: "Never cease asking why a rule works." },
+    { term: "central", tag: "Common Word", emoji: "🎯", meaning: "markaziy, asosiy", example: "Clarity is central to effective communication." },
+    { term: "century", tag: "Common Word", emoji: "⏳", meaning: "asr, yuz yillik", example: "Technology has transformed education over the past century." },
+    { term: "certainty", tag: "Common Word", emoji: "🔒", meaning: "ishonch, qat’iylik", example: "Verify your steps to answer with certainty." },
+    { term: "characteristic", tag: "Common Word", emoji: "✨", meaning: "o‘ziga xos xususiyat", example: "Patience is a key characteristic of strong learners." },
+    { term: "clarify", tag: "Common Word", emoji: "🔍", meaning: "aniqlik kiritmoq, tushuntirmoq", example: "Ask your teacher to clarify any confusing rule." },
+    { term: "classify", tag: "Common Word", emoji: "🗂️", meaning: "tasniflamoq, guruhlarga ajratmoq", example: "Classify mistakes by type so you can fix them faster." },
+    { term: "combine", tag: "Common Word", emoji: "🧩", meaning: "birlashtirmoq", example: "Combine reading and speaking for balanced progress." },
+
+    /* 3-To'plam: IELTS & Academic / Advanced Words */
+    { term: "equivocal", tag: "IELTS / Academic", emoji: "🔀", meaning: "noaniq, ikki xil talqin qilinadigan", example: "Give a clear answer rather than an equivocal reply." },
+    { term: "erratic", tag: "IELTS / Academic", emoji: "〰️", meaning: "beqaror, tartibsiz", example: "Erratic study habits lead to uneven test scores." },
+    { term: "esoteric", tag: "IELTS / Academic", emoji: "🔬", meaning: "tor doiradagi mutaxassislargagina tushunarli", example: "Explain esoteric terms simply when speaking to beginners." },
+    { term: "ethos", tag: "IELTS / Academic", emoji: "🏛️", meaning: "axloqiy ruh, jamoa qadriyatlari", example: "Mutual support defines the ethos of our study group." },
+    { term: "evanescent", tag: "IELTS / Academic", emoji: "🍃", meaning: "tez g‘oyib bo‘ladigan, o‘tkinchi", example: "Motivation can be evanescent without a clear routine." },
+    { term: "exacerbation", tag: "IELTS / Academic", emoji: "🌡️", meaning: "keskinlashuv, og‘irlashuv", example: "Delaying revision can cause an exacerbation of stress." },
+    { term: "exemplify", tag: "IELTS / Academic", emoji: "🌟", meaning: "yaqqol misol bo‘lmoq", example: "Her steady improvement exemplifies disciplined self-study." },
+    { term: "exhaustive", tag: "IELTS / Academic", emoji: "📚", meaning: "to‘liq, har tomonlama qamrab oluvchi", example: "They prepared an exhaustive list of exam topics." },
+    { term: "exonerate", tag: "IELTS / Academic", emoji: "⚖️", meaning: "aybsizligini isbotlamoq, oqlamoq", example: "New evidence helped exonerate the original hypothesis." },
+    { term: "expedient", tag: "IELTS / Academic", emoji: "⚡", meaning: "maqsadga muvofiq, foydali (ko‘pincha vaqtincha)", example: "A quick summary was expedient before the bell rang." },
+    { term: "explicit", tag: "IELTS / Academic", emoji: "📌", meaning: "aniq, ochiq-oydin ifodalangan", example: "Follow the explicit instructions on the test sheet." },
+    { term: "extrapolate", tag: "IELTS / Academic", emoji: "📈", meaning: "mavjud ma’lumotlarga asoslanib bashorat qilmoq", example: "Researchers extrapolated future trends from past data." },
+    { term: "facilitate", tag: "IELTS / Academic", emoji: "🛠️", meaning: "osonlashtirmoq, yengillashtirmoq", example: "Clear examples facilitate faster understanding." },
+    { term: "fallacy", tag: "IELTS / Academic", emoji: "⚠️", meaning: "xato fikr, mantiqiy yanglishish", example: "Assuming luck alone brings success is a common fallacy." },
+    { term: "fathom", tag: "IELTS / Academic", emoji: "🌊", meaning: "chuqur anglamoq, tushunib yetmoq", example: "It took careful thought to fathom the deeper meaning." },
+    { term: "fervent", tag: "IELTS / Academic", emoji: "🔥", meaning: "qizg‘in, ehtirosli", example: "She holds a fervent desire to master computer science." },
+    { term: "flagrant", tag: "IELTS / Academic", emoji: "🚨", meaning: "qo‘pol, ochiqdan-ochiq (qoidabuzarlik)", example: "Ignoring safety rules is a flagrant error." },
+    { term: "flout", tag: "IELTS / Academic", emoji: "🚫", meaning: "mensimaslik, qoidani ochiq buzmoq", example: "Do not flout deadlines when working in a team." },
+    { term: "formidable", tag: "IELTS / Academic", emoji: "⛰️", meaning: "haybatli, kuchli, yengish qiyin", example: "That exam looks formidable until you break it down." },
+    { term: "foster", tag: "IELTS / Academic", emoji: "🌱", meaning: "rivojlantirmoq, parvarishlamoq", example: "Peer discussions foster critical thinking." },
+    { term: "frugal", tag: "IELTS / Academic", emoji: "🪙", meaning: "tejamkor, kamxarj", example: "A frugal use of time keeps busy days manageable." },
+    { term: "futile", tag: "IELTS / Academic", emoji: "⏳", meaning: "befoyda, samarasiz", example: "Guessing blindly is futile when you can eliminate choices." },
+    { term: "garner", tag: "IELTS / Academic", emoji: "🏆", meaning: "to‘plamoq, qozonmoq", example: "Consistent effort garners strong results over time." },
+    { term: "garrulous", tag: "IELTS / Academic", emoji: "💬", meaning: "sergap, ko‘p gapiradigan", example: "Even a garrulous speaker can stay concise in essays." },
+    { term: "germane", tag: "IELTS / Academic", emoji: "🎯", meaning: "mavzuga daxldor, o‘rinli", example: "Keep your examples germane to the essay prompt." },
+    { term: "gullible", tag: "IELTS / Academic", emoji: "🤔", meaning: "ishonuvchan, sodda", example: "Always verify claims instead of being gullible." },
+    { term: "hamper", tag: "IELTS / Academic", emoji: "🚧", meaning: "to‘sqinlik qilmoq, xalaqit bermoq", example: "Distractions can hamper deep concentration." },
+    { term: "harbinger", tag: "IELTS / Academic", emoji: "🌤️", meaning: "darakchi, ilk alomat", example: "Small daily wins are a harbinger of bigger growth." },
+    { term: "hegemony", tag: "IELTS / Academic", emoji: "👑", meaning: "hukmronlik, ustunlik", example: "Historians studied shifts in regional hegemony." },
+    { term: "heresy", tag: "IELTS / Academic", emoji: "💡", meaning: "odatiy qarashlarga zid fikr", example: "Bold ideas once sounded like heresy to traditionalists." },
+    { term: "hiatus", tag: "IELTS / Academic", emoji: "⏸️", meaning: "tanaffus, uzilish", example: "After a short hiatus, she resumed her daily study plan." },
+    { term: "homogeneous", tag: "IELTS / Academic", emoji: "🧱", meaning: "bir xil tarkibli, bir jinsli", example: "The sample was not homogeneous across all groups." },
+    { term: "hubris", tag: "IELTS / Academic", emoji: "⚡", meaning: "haddan tashqari mag‘rurlik", example: "Overconfidence and hubris can lead to careless errors." },
+    { term: "hyperbole", tag: "IELTS / Academic", emoji: "🎭", meaning: "mubolag‘a, bo‘rttirib ko‘rsatish", example: "Academic writing avoids casual hyperbole." },
+    { term: "iconoclast", tag: "IELTS / Academic", emoji: "🔨", meaning: "an’anaviy dogmalarni buzuvchi", example: "An iconoclast questions assumptions that lack proof." },
+    { term: "idiosyncrasy", tag: "IELTS / Academic", emoji: "🧩", meaning: "o‘ziga xos g‘alati odat/xususiyat", example: "Every writer has a personal idiosyncrasy in style." },
+    { term: "ignominious", tag: "IELTS / Academic", emoji: "📉", meaning: "sharmandali, obro‘sizlantiruvchi", example: "Poor preparation can end in an ignominious result." },
+    { term: "illicit", tag: "IELTS / Academic", emoji: "🛑", meaning: "noqonuniy, ruxsatsiz", example: "The report addressed illicit network activity." },
+    { term: "imminent", tag: "IELTS / Academic", emoji: "⏰", meaning: "yaqinlashib kelayotgan (ko‘pincha xavf)", example: "With the exam imminent, focus on high-yield review." },
+    { term: "immutable", tag: "IELTS / Academic", emoji: "🔒", meaning: "o‘zgarmas", example: "Mathematical laws remain immutable across contexts." },
+    { term: "impartial", tag: "IELTS / Academic", emoji: "⚖️", meaning: "xolis, betaraf", example: "A good judge remains impartial during debates." },
+    { term: "impede", tag: "IELTS / Academic", emoji: "🛑", meaning: "to‘sqinlik qilmoq, sekinlatmoq", example: "Fatigue can impede quick recall during tests." },
+    { term: "imperative", tag: "IELTS / Academic", emoji: "❗", meaning: "majburiy, o‘ta zarur", example: "It is imperative to review your mistakes regularly." },
+    { term: "impetus", tag: "IELTS / Academic", emoji: "🚀", meaning: "turtki, harakatlantiruvchi kuch", example: "A clear goal provides strong impetus for daily work." },
+    { term: "implausible", tag: "IELTS / Academic", emoji: "🤨", meaning: "ishonarsiz, ehtimoldan yiroq", example: "The excuse sounded implausible without supporting facts." },
+    { term: "implicit", tag: "IELTS / Academic", emoji: "🔍", meaning: "yashirin, so‘zsiz tushuniladigan", example: "The passage contains an implicit warning about haste." },
+    { term: "inadvertent", tag: "IELTS / Academic", emoji: "😅", meaning: "bexosdan qilingan, e’tiborsizlik oqibatidagi", example: "That sign error was an inadvertent slip." },
+    { term: "incandescent", tag: "IELTS / Academic", emoji: "💡", meaning: "cho‘g‘lanib nur sochuvchi, juda yorqin", example: "Incandescent light bulbs convert much energy into heat." },
+    { term: "incisive", tag: "IELTS / Academic", emoji: "🦉", meaning: "o‘tkir, chuqur tahliliy", example: "She offered an incisive analysis of the argument." },
+    { term: "inclement", tag: "IELTS / Academic", emoji: "🌧️", meaning: "noqulay, qattiq (ob-havo)", example: "Inclement weather delayed the outdoor trip." },
+
+    /* 4-To'plam: IELTS & Academic / Advanced Words */
+    { term: "incorrigible", tag: "IELTS / Academic", emoji: "🔄", meaning: "tuzalmas, o‘zgarmas (odat/xarakter)", example: "Even an incorrigible procrastinator can start with five minutes." },
+    { term: "increment", tag: "IELTS / Academic", emoji: "📈", meaning: "o‘sish, qo‘shilma", example: "Small daily increments build remarkable long-term skill." },
+    { term: "indefatigable", tag: "IELTS / Academic", emoji: "💪", meaning: "charchamaydigan, tinimsiz", example: "Her indefatigable energy inspires everyone in the group." },
+    { term: "indigenous", tag: "IELTS / Academic", emoji: "🌿", meaning: "mahalliy, tub (aholi, o‘simlik, madaniyat)", example: "The article highlights indigenous plants of the region." },
+    { term: "indignant", tag: "IELTS / Academic", emoji: "😠", meaning: "g‘azablangan, norozi (adolatsizlikdan)", example: "Students were indignant over the unfair rule change." },
+    { term: "indolent", tag: "IELTS / Academic", emoji: "🛋️", meaning: "dangasa, harakatsiz", example: "An indolent attitude slows down real progress." },
+    { term: "induce", tag: "IELTS / Academic", emoji: "⚡", meaning: "keltirib chiqarmoq, undamoq", example: "Clear structure can induce calm focus before a test." },
+    { term: "ineffable", tag: "IELTS / Academic", emoji: "✨", meaning: "so‘z bilan ifodalab bo‘lmaydigan", example: "The relief after finishing a tough exam felt ineffable." },
+    { term: "inert", tag: "IELTS / Academic", emoji: "🪨", meaning: "harakatsiz, sust, inert", example: "Noble gases are chemically inert under normal conditions." },
+    { term: "inexorable", tag: "IELTS / Academic", emoji: "⏳", meaning: "to‘xtatib bo‘lmaydigan, muqarrar", example: "Time moves with inexorable speed before deadlines." },
+    { term: "infamous", tag: "IELTS / Academic", emoji: "⚠️", meaning: "yomon nom chiqargan, sharmandali mashhur", example: "The project became infamous for missed deadlines." },
+    { term: "infer", tag: "IELTS / Academic", emoji: "🔎", meaning: "xulosa chiqarmoq (dalil/kontekstdan)", example: "Readers can infer the main idea from the opening lines." },
+    { term: "ingenious", tag: "IELTS / Academic", emoji: "🧠", meaning: "zukko, topqir, mohirona yaratilgan", example: "He designed an ingenious shortcut to check the answer." },
+    { term: "inherent", tag: "IELTS / Academic", emoji: "🧬", meaning: "tabiiy ravishda xos bo‘lgan, ajralmas", example: "Every plan has inherent risks that you should manage." },
+    { term: "inimical", tag: "IELTS / Academic", emoji: "⚔️", meaning: "zararli, dushmanona, zid", example: "Constant interruption is inimical to deep study." },
+    { term: "iniquity", tag: "IELTS / Academic", emoji: "⚖️", meaning: "adolatsizlik, yovuzlik", example: "The essay argues against social iniquity." },
+    { term: "innate", tag: "IELTS / Academic", emoji: "🌱", meaning: "tug‘ma, tabiiy", example: "Curiosity is an innate trait in young learners." },
+    { term: "innocuous", tag: "IELTS / Academic", emoji: "🕊️", meaning: "zararsiz, bezarar", example: "The remark seemed innocuous at first glance." },
+    { term: "innovative", tag: "IELTS / Academic", emoji: "🚀", meaning: "yangilikka asoslangan, ijodiy", example: "They built an innovative quiz tool for classmates." },
+    { term: "insatiable", tag: "IELTS / Academic", emoji: "🔥", meaning: "to‘ymaydigan, qoniqmaydigan", example: "An insatiable thirst for knowledge drives top students." },
+    { term: "insidious", tag: "IELTS / Academic", emoji: "🕵️", meaning: "asta-sekin va sezdirmay zarar yetkazuvchi", example: "Bad habits can be insidious if left unchecked." },
+    { term: "insipid", tag: "IELTS / Academic", emoji: "🥱", meaning: "bemaza, zerikarli, jo‘shqinsiz", example: "Adding vivid examples keeps an essay from sounding insipid." },
+    { term: "instigate", tag: "IELTS / Academic", emoji: "📣", meaning: "qo‘zg‘atmoq, boshlab bermoq", example: "A thought-provoking question can instigate a lively debate." },
+    { term: "intangible", tag: "IELTS / Academic", emoji: "💭", meaning: "moddiy bo‘lmagan, qo‘l bilan ushlab bo‘lmaydigan", example: "Confidence is an intangible asset in speaking tests." },
+    { term: "integral", tag: "IELTS / Academic", emoji: "🧩", meaning: "ajralmas, muhim tarkibiy qism", example: "Error review is an integral part of learning." },
+    { term: "intransigent", tag: "IELTS / Academic", emoji: "🧱", meaning: "murosasiz, yon bosmaydigan", example: "An intransigent stance makes compromise difficult." },
+    { term: "intrepid", tag: "IELTS / Academic", emoji: "🧭", meaning: "qo‘rqmas, jasur", example: "Intrepid explorers tested new routes across the region." },
+    { term: "intrinsic", tag: "IELTS / Academic", emoji: "💎", meaning: "ichki, asl mohiyatiga xos", example: "Intrinsic motivation lasts longer than external rewards." },
+    { term: "inundate", tag: "IELTS / Academic", emoji: "🌊", meaning: "bosib ketmoq, ko‘mib tashlamoq (ma’lumot/talab)", example: "Students were inundated with practice files before finals." },
+    { term: "inveigh against", tag: "IELTS / Academic", emoji: "🗣️", meaning: "keskin tanqid qilmoq, hujum qilmoq", example: "The editorial inveighed against wasteful habits." },
+    { term: "inveterate", tag: "IELTS / Academic", emoji: "🔁", meaning: "qotib qolgan, odatga aylangan", example: "She is an inveterate reader of science articles." },
+    { term: "irascible", tag: "IELTS / Academic", emoji: "⚡", meaning: "tez jahli chiqadigan, asabiy", example: "Lack of sleep can make even calm people irascible." },
+    { term: "irreconcilable", tag: "IELTS / Academic", emoji: "🔀", meaning: "murosaga keltirib bo‘lmaydigan", example: "The two proposals seemed irreconcilable at first." },
+    { term: "irrefutable", tag: "IELTS / Academic", emoji: "✅", meaning: "rad etib bo‘lmaydigan, qat’iy isbotlangan", example: "Clear data provided irrefutable proof for the claim." },
+    { term: "itinerant", tag: "IELTS / Academic", emoji: "🧳", meaning: "ko‘chmanchi, safar qilib yuruvchi", example: "Itinerant teachers once traveled between small towns." },
+    { term: "juxtapose", tag: "IELTS / Academic", emoji: "⚖️", meaning: "yonma-yon qo‘yib solishtirmoq", example: "Juxtaposing two graphs highlights sharp differences." },
+    { term: "keen", tag: "IELTS / Academic", emoji: "👁️", meaning: "o‘tkir, kuchli (qiziqish/idroki)", example: "She has a keen eye for small grammar details." },
+    { term: "laconic", tag: "IELTS / Academic", emoji: "✂️", meaning: "qisqa va lo‘nda so‘zlaydigan", example: "His laconic answer summed up the rule in six words." },
+    { term: "lament", tag: "IELTS / Academic", emoji: "🌧️", meaning: "afsuslanmoq, qayg‘urmoq", example: "Nobody laments time spent building strong fundamentals." },
+    { term: "laudable", tag: "IELTS / Academic", emoji: "🏅", meaning: "maqtovga sazovor", example: "Helping classmates prepare is a laudable habit." },
+    { term: "lethargic", tag: "IELTS / Academic", emoji: "🪫", meaning: "lanj, holsiz, sust", example: "A short walk helps when you feel lethargic." },
+    { term: "levity", tag: "IELTS / Academic", emoji: "🎈", meaning: "yengiltaklik, jiddiy bo‘lmaganlik", example: "A touch of levity eases tension during long study hours." },
+    { term: "limpid", tag: "IELTS / Academic", emoji: "💧", meaning: "tiniq, ravshan, tushunarli", example: "Her explanation of the formula was limpid and clear." },
+    { term: "loquacious", tag: "IELTS / Academic", emoji: "🗣️", meaning: "sergap, ko‘p gapiradigan", example: "The loquacious host kept the discussion lively." },
+    { term: "lucid", tag: "IELTS / Academic", emoji: "🌟", meaning: "tiniq, ravon, tushunarli", example: "Write lucid sentences that state one idea clearly." },
+    { term: "lugubrious", tag: "IELTS / Academic", emoji: "☁️", meaning: "g‘amgin, qayg‘uli", example: "The story opened with a lugubrious mood." },
+    { term: "magnanimous", tag: "IELTS / Academic", emoji: "🤝", meaning: "olijanob, kechirimli", example: "It was magnanimous of him to share credit with the team." },
+    { term: "malevolent", tag: "IELTS / Academic", emoji: "🌑", meaning: "yomon niyatli, g‘arazli", example: "The plot featured a malevolent character." },
+    { term: "malleable", tag: "IELTS / Academic", emoji: "🧩", meaning: "egiluvchan, oson moslashuvchan/ta’sirlanuvchan", example: "Young minds are highly malleable and adapt quickly." },
+    { term: "manifest", tag: "IELTS / Academic", emoji: "🔍", meaning: "yaqqol namoyon bo‘lmoq, ko‘rsatmoq", example: "Progress becomes manifest when you compare weekly tests." }
+  ];
+
+  const RAW_IDIOMS = [
+    { term: "a blessing in disguise", tag: "Idiom", emoji: "🎁", meaning: "yaxshilikka bo‘lgan ko‘ngilsizlik", example: "Missing that bus was a blessing in disguise." },
+    { term: "a dime a dozen", tag: "Idiom", emoji: "🪙", meaning: "juda ko‘p va arzon/oddiy", example: "Generic tips are a dime a dozen online." },
+    { term: "a piece of cake", tag: "Idiom", emoji: "🍰", meaning: "suvdek oson ish", example: "Once you practice the formula, it is a piece of cake." },
+    { term: "actions speak louder than words", tag: "Idiom", emoji: "🏅", meaning: "gap emas, amalda ko‘rinadi", example: "Show your commitment—actions speak louder than words." },
+    { term: "add insult to injury", tag: "Idiom", emoji: "⚡", meaning: "ustiga ustak yana ranjitmoq", example: "To add insult to injury, the file did not save." },
+    { term: "all ears", tag: "Idiom", emoji: "👂", meaning: "diqqat bilan eshitayotgan", example: "Go ahead and explain—I am all ears." },
+    { term: "at the drop of a hat", tag: "Idiom", emoji: "🎩", meaning: "darhol, ikkilanmasdan", example: "She is ready to help at the drop of a hat." },
+    { term: "back to square one", tag: "Idiom", emoji: "🔁", meaning: "yana boshiga qaytmoq", example: "We lost the draft and went back to square one." },
+    { term: "barking up the wrong tree", tag: "Idiom", emoji: "🌲", meaning: "noto‘g‘ri yo‘ldan/manzildan izlamoq", example: "If you blame the rule, you are barking up the wrong tree." },
+    { term: "beat around the bush", tag: "Idiom", emoji: "🌿", meaning: "gapni aylantirmoq, asl maqsadga o‘tmaslik", example: "Stop beating around the bush and state your point." },
+    { term: "bite the bullet", tag: "Idiom", emoji: "💪", meaning: "qiyin ishga tavakkal kirishmoq", example: "Let us bite the bullet and finish the hard set first." },
+    { term: "break a leg", tag: "Idiom", emoji: "🎭", meaning: "omad tilayman (sahna/nutq oldidan)", example: "You are well prepared—break a leg today!" },
+    { term: "break the ice", tag: "Idiom", emoji: "🧊", meaning: "ilk suhbatdagi tortinchoqlikni yo‘qotmoq", example: "A quick warm-up question helped break the ice." },
+    { term: "burn bridges", tag: "Idiom", emoji: "🌉", meaning: "ortga yo‘lni yopmoq, aloqani uzmoq", example: "Keep conversations respectful so you do not burn bridges." },
+    { term: "burn the midnight oil", tag: "Idiom", emoji: "🕯️", meaning: "yarim tungacha ishlash/o‘qish", example: "They burned the midnight oil before the competition." },
+    { term: "by the skin of one's teeth", tag: "Idiom", emoji: "😅", meaning: "qil ustida, zo‘rg‘a", example: "We passed the deadline by the skin of our teeth." },
+    { term: "call it a day", tag: "Idiom", emoji: "🌙", meaning: "bugungi ishni tugatmoq", example: "We covered two topics—let us call it a day." },
+    { term: "cost an arm and a leg", tag: "Idiom", emoji: "💸", meaning: "juda qimmatga tushmoq", example: "That gadget costs an arm and a leg." },
+    { term: "cry over spilled milk", tag: "Idiom", emoji: "🥛", meaning: "o‘tgan ishga achinib o‘tirmoq", example: "Learn the lesson instead of crying over spilled milk." },
+    { term: "cut corners", tag: "Idiom", emoji: "✂️", meaning: "vaqt/pul tejash uchun sifatni tushirmoq", example: "Do not cut corners when learning fundamentals." },
+    { term: "devil's advocate", tag: "Idiom", emoji: "⚖️", meaning: "bahsda qarshi fikrni sinab ko‘ruvchi", example: "Play devil's advocate to test if your argument holds." },
+    { term: "down to earth", tag: "Idiom", emoji: "🌍", meaning: "oddiy, yerda yuradigan, amaliy", example: "His advice is practical and down to earth." },
+    { term: "every cloud has a silver lining", tag: "Idiom", emoji: "🌤️", meaning: "har bir qiyinchilikning bir yaxshi tomoni bor", example: "Even a tough quiz shows what to review next." },
+    { term: "face the music", tag: "Idiom", emoji: "🎵", meaning: "qilmishning javobini tortmoq", example: "It is time to face the music and fix the mistake." },
+    { term: "fit as a fiddle", tag: "Idiom", emoji: "🎻", meaning: "soppa-sog‘, tetik", example: "After a good night’s sleep, she felt fit as a fiddle." },
+    { term: "get out of hand", tag: "Idiom", emoji: "🌪️", meaning: "nazoratdan chiqib ketmoq", example: "Keep notes organized so tasks do not get out of hand." },
+    { term: "give someone the cold shoulder", tag: "Idiom", emoji: "❄️", meaning: "sovuqqonlik bilan e’tiborsiz qoldirmoq", example: "Nobody likes being given the cold shoulder." },
+    { term: "go the extra mile", tag: "Idiom", emoji: "🏃‍♂️", meaning: "kutilganidan ham ko‘proq harakat qilmoq", example: "Going the extra mile sets top learners apart." },
+    { term: "hit the nail on the head", tag: "Idiom", emoji: "🔨", meaning: "aynan to‘g‘ri topmoq/aytmoq", example: "Your explanation hit the nail on the head." },
+    { term: "in hot water", tag: "Idiom", emoji: "♨️", meaning: "baloga/muammoga qolmoq", example: "Forgetting the deadline put him in hot water." },
+    { term: "jump on the bandwagon", tag: "Idiom", emoji: "🥁", meaning: "ommoviy trendga qo‘shilib ketmoq", example: "Do not jump on the bandwagon without checking quality." },
+    { term: "keep a stiff upper lip", tag: "Idiom", emoji: "🛡️", meaning: "qiyinchilikda o‘zini yo‘qotmaslik, bardoshli bo‘lish", example: "Keep a stiff upper lip when facing a hard problem." },
+    { term: "kill two birds with one stone", tag: "Idiom", emoji: "🎯", meaning: "bir o‘q bilan ikki quyonni urmoq", example: "Reading English articles kills two birds with one stone." },
+    { term: "let the cat out of the bag", tag: "Idiom", emoji: "🐱", meaning: "sirni bexosdan ochib qo‘ymoq", example: "Someone let the cat out of the bag about the surprise." },
+    { term: "miss the boat", tag: "Idiom", emoji: "⛵", meaning: "imkoniyatni qo‘ldan boy bermoq", example: "Register early so you do not miss the boat." },
+    { term: "once in a blue moon", tag: "Idiom", emoji: "🌕", meaning: "juda kamdan-kam hollarda", example: "We skip a review day once in a blue moon." },
+    { term: "on the ball", tag: "Idiom", emoji: "⚡", meaning: "hushyor, tez anglaydigan, ishbilarmon", example: "She is always on the ball during discussions." },
+    { term: "on the fence", tag: "Idiom", emoji: "🚧", meaning: "ikkilanib turgan, qaror qilmagan", example: "I am still on the fence about which topic to pick first." },
+    { term: "out of the blue", tag: "Idiom", emoji: "🌩️", meaning: "kutilmaganda, to‘satdan", example: "The pop quiz came out of the blue." },
+    { term: "piece together", tag: "Idiom", emoji: "🧩", meaning: "bo‘laklardan yaxlit manzara/yechim yasamoq", example: "We pieced together the solution from three clues." },
+    { term: "pull someone's leg", tag: "Idiom", emoji: "😄", meaning: "hazillashib aldamoq, masxara qilmoq", example: "Relax, I am just pulling your leg!" },
+    { term: "put all eggs in one basket", tag: "Idiom", emoji: "🧺", meaning: "hamma umidni/resursni bitta narsaga tikmoq", example: "Diversify your study methods instead of putting all eggs in one basket." },
+    { term: "rain on someone's parade", tag: "Idiom", emoji: "🌧️", meaning: "quvonchini/rejasini buzmoq", example: "I do not want to rain on your parade, but check the time." },
+    { term: "read between the lines", tag: "Idiom", emoji: "🔎", meaning: "yashirin ma’noni anglamoq", example: "Reading between the lines reveals the speaker's tone." },
+    { term: "rule of thumb", tag: "Idiom", emoji: "📐", meaning: "amaliy tajribaga asoslangan qoida", example: "As a rule of thumb, review new words within 24 hours." },
+    { term: "see eye to eye", tag: "Idiom", emoji: "👀", meaning: "to‘liq hamfikr bo‘lmoq", example: "The team sees eye to eye on the study plan." },
+    { term: "sit on the fence", tag: "Idiom", emoji: "🪑", meaning: "betaraf turmoq", example: "You cannot sit on the fence forever—make a choice." },
+    { term: "spill the beans", tag: "Idiom", emoji: "🫘", meaning: "sirni aytib qo‘ymoq", example: "Who spilled the beans about the test format?" },
+    { term: "take with a grain of salt", tag: "Idiom", emoji: "🧂", meaning: "shubha bilan/ehtiyotkorlik bilan qabul qilmoq", example: "Take unverified rumors with a grain of salt." },
+    { term: "under the weather", tag: "Idiom", emoji: "🤧", meaning: "o‘zini biroz yomon his qilayotgan, tobi qochgan", example: "I am feeling a bit under the weather today." },
+    { term: "a double-edged sword", tag: "Idiom", emoji: "⚔️", meaning: "ikki tig‘li qilich (ham foydasi, ham zarari bor narsa)", example: "Fast shortcuts can be a double-edged sword." },
+    { term: "at the end of the day", tag: "Idiom", emoji: "🌅", meaning: "oxir-oqibat, yakunda", example: "At the end of the day, steady effort wins." },
+    { term: "on the same page", tag: "Idiom", emoji: "📖", meaning: "bir xil fikrda bo‘lmoq", example: "Let us make sure we are all on the same page." },
+
+    /* 3-To'plam: Idioms */
+    { term: "a fish out of water", tag: "Idiom", emoji: "🐟", meaning: "o‘z muhitida emasdek noqulay his qilayotgan", example: "On the first day of a new course, anyone can feel like a fish out of water." },
+    { term: "a leopard can't change its spots", tag: "Idiom", emoji: "🐆", meaning: "o‘z tabiati/odatidan voz kecha olmaydigan odam", example: "People often say a leopard can't change its spots, yet habits do shift with effort." },
+    { term: "a stitch in time saves nine", tag: "Idiom", emoji: "🧵", meaning: "muammoni vaqtida bartaraf etish keyingi katta zararning oldini oladi", example: "Fixing small study gaps today is a stitch in time that saves nine." },
+    { term: "ace a test", tag: "Idiom", emoji: "💯", meaning: "imtihon/testni juda a’lo topshirmoq", example: "She practiced past papers and aced the test." },
+    { term: "add fuel to the fire", tag: "Idiom", emoji: "🔥", meaning: "mojaro yoki muammoni yanada kuchaytirmoq", example: "Arguing over small details only adds fuel to the fire." },
+    { term: "against the clock", tag: "Idiom", emoji: "⏱️", meaning: "vaqt bilan poygalashib, shoshilib", example: "We worked against the clock to finish the final check." },
+    { term: "all in the same boat", tag: "Idiom", emoji: "⛵", meaning: "bir xil qiyin vaziyatda/sharoitda", example: "Before exam week, the whole class is in the same boat." },
+    { term: "as cool as a cucumber", tag: "Idiom", emoji: "🥒", meaning: "juda xotirjam, asabiylashmaydigan", example: "She stayed as cool as a cucumber during the oral defense." },
+    { term: "at eleventh hour", tag: "Idiom", emoji: "🕰️", meaning: "eng so‘nggi lahzada", example: "Avoid making big changes at the eleventh hour." },
+    { term: "back seat driver", tag: "Idiom", emoji: "🚗", meaning: "haydamasdan turib yo‘l ko‘rsatib/aralashib turuvchi", example: "Nobody likes a back seat driver when they are trying to focus." },
+    { term: "ball is in your court", tag: "Idiom", emoji: "🏀", meaning: "navbat/qaror endi sizda", example: "We shared the notes—now the ball is in your court." },
+    { term: "beat a dead horse", tag: "Idiom", emoji: "🐎", meaning: "tugagan yoki befoyda mavzuni qayta-qayta ko‘tarmoq", example: "Moving on saves time instead of beating a dead horse." },
+    { term: "bend over backwards", tag: "Idiom", emoji: "🤸", meaning: "qo‘ldan kelganicha bor kuchini sarflamoq", example: "The mentor bent over backwards to explain every step." },
+    { term: "best of both worlds", tag: "Idiom", emoji: "🌗", meaning: "ikki tomonning ham eng yaxshi afzalliklari", example: "Digital flashcards and notebooks give you the best of both worlds." },
+    { term: "bite off more than one can chew", tag: "Idiom", emoji: "🍽️", meaning: "kuchidan ortiq vazifani zimmasiga olmoq", example: "Set realistic daily goals so you do not bite off more than you can chew." },
+    { term: "blow steam off", tag: "Idiom", emoji: "💨", meaning: "g‘azab yoki keskinlikni chiqarib yubormoq", example: "A quick walk helps blow steam off after a hard problem." },
+    { term: "born with a silver spoon in one's mouth", tag: "Idiom", emoji: "🥄", meaning: "boy va qulay oilada tug‘ilgan", example: "The phrase describes someone born with a silver spoon in their mouth." },
+    { term: "bottom line", tag: "Idiom", emoji: "📌", meaning: "eng asosiy xulosa yoki yakuniy natija", example: "The bottom line is that steady practice produces results." },
+    { term: "bring home the bacon", tag: "Idiom", emoji: "🏅", meaning: "oila uchun pul topmoq, daromad keltirmoq", example: "She worked hard to bring home the bacon for her family." },
+    { term: "by hook or by crook", tag: "Idiom", emoji: "🧭", meaning: "har qanday yo‘l bilan (halol yoki hiyla bilan)", example: "Focus on honest mastery rather than finishing by hook or by crook." },
+    { term: "call someone's bluff", tag: "Idiom", emoji: "🃏", meaning: "yolg‘on yoki bo‘rttirilgan tahdidni fosh qilmoq", example: "They called his bluff when no evidence appeared." },
+    { term: "catch someone red-handed", tag: "Idiom", emoji: "🚨", meaning: "jinoyat yoki xato ustida qo‘lga tushirmoq", example: "Checking work carefully catches small errors red-handed." },
+    { term: "change of heart", tag: "Idiom", emoji: "🔄", meaning: "fikr yoki munosabatning o‘zgarishi", example: "After seeing the plan, he had a change of heart." },
+    { term: "chip off the old block", tag: "Idiom", emoji: "🧩", meaning: "ota-onasiga juda o‘xshash farzand", example: "Her love for books makes her a chip off the old block." },
+    { term: "clean slate", tag: "Idiom", emoji: "📄", meaning: "toza varaq, o‘tmishdagi xatolarni yopib yangidan boshlash", example: "Every new week gives you a clean slate to improve." },
+    { term: "clear the air", tag: "Idiom", emoji: "🌤️", meaning: "tushunmovchilik yoki keskinlikni bartaraf etmoq", example: "An honest talk quickly cleared the air in the group." },
+    { term: "close call", tag: "Idiom", emoji: "⚡", meaning: "qaltis vaziyat, xavfdan sal qolish", example: "Submitting with one minute left was a close call." },
+    { term: "come hell or high water", tag: "Idiom", emoji: "🌊", meaning: "qanday to‘siq bo‘lmasin, baribir", example: "We will finish the review come hell or high water." },
+    { term: "cut to the chase", tag: "Idiom", emoji: "🎯", meaning: "gapni cho‘zmasdan asosiy masalaga o‘tmoq", example: "Let us cut to the chase and check the main rule." },
+    { term: "dark horse", tag: "Idiom", emoji: "🐎", meaning: "kutilmaganda g‘olib chiqishi mumkin bo‘lgan nomzod", example: "The quiet contestant turned out to be a dark horse." },
+    { term: "days are numbered", tag: "Idiom", emoji: "⏳", meaning: "umri/vaqti sanab qolgan", example: "Outdated shortcuts have their days numbered." },
+    { term: "dig one's heels in", tag: "Idiom", emoji: "🛑", meaning: "o‘jarlik bilan o‘z fikrida turib olmoq", example: "Do not dig your heels in when data shows a better way." },
+    { term: "do a runner", tag: "Idiom", emoji: "🏃", meaning: "qochib ketmoq, javobgarlikdan qochmoq", example: "Reliable teammates never do a runner before deadlines." },
+    { term: "draw a line", tag: "Idiom", emoji: "📏", meaning: "aniq chegara qo‘ymoq, yo‘l qo‘ymaslik", example: "Draw a line between productive breaks and distractions." },
+    { term: "drop the ball", tag: "Idiom", emoji: "⚠️", meaning: "xato qilmoq, mas’uliyatni boy bermoq", example: "Checklists help ensure nobody drops the ball." },
+    { term: "elephant in the room", tag: "Idiom", emoji: "🐘", meaning: "hamma ko‘rib turgan, lekin muhokama qilinmayotgan katta muammo", example: "Poor time management was the elephant in the room." },
+    { term: "eleventh hour", tag: "Idiom", emoji: "⏰", meaning: "so‘nggi daqiqa", example: "Starting at the eleventh hour creates unnecessary stress." },
+    { term: "fair and square", tag: "Idiom", emoji: "⚖️", meaning: "halol va qoidalarga rioya qilgan holda", example: "They won the match fair and square." },
+    { term: "fall on deaf ears", tag: "Idiom", emoji: "🔇", meaning: "e’tiborsiz qolmoq, eshitilmaslik", example: "Good advice should never fall on deaf ears." },
+    { term: "feast or famine", tag: "Idiom", emoji: "📊", meaning: "goh mo‘l-ko‘l, goh keskin tanqislik", example: "Steady daily study avoids the feast or famine cycle." },
+    { term: "feel under the weather", tag: "Idiom", emoji: "🤧", meaning: "o‘zini biroz tobi yo‘qdek his qilmoq", example: "Take a short rest if you feel under the weather." },
+    { term: "flog a dead horse", tag: "Idiom", emoji: "🔁", meaning: "samarasiz ish bilan ovora bo‘lmoq", example: "Repeating an ineffective method is flogging a dead horse." },
+    { term: "fly off the handle", tag: "Idiom", emoji: "⚡", meaning: "birdan qattiq g‘azablanmoq", example: "Stay calm instead of flying off the handle." },
+    { term: "foot the bill", tag: "Idiom", emoji: "💳", meaning: "xarajatlarni o‘zi to‘lamoq", example: "The sponsor agreed to foot the bill for supplies." },
+    { term: "from scratch", tag: "Idiom", emoji: "🧱", meaning: "noldan boshlab", example: "We built the study tracker from scratch." },
+    { term: "get a second wind", tag: "Idiom", emoji: "💨", meaning: "ikkinchi nafas olmoq, yangi kuchga to‘lmoq", example: "After a brief break, she got a second wind." },
+    { term: "get cold feet", tag: "Idiom", emoji: "🥶", meaning: "muhim ish oldidan qo‘rqib/ikkilanib qolmoq", example: "Do not get cold feet right before presenting." },
+    { term: "get out of line", tag: "Idiom", emoji: "🚧", meaning: "odob yoki qoidadan chiqib ketmoq", example: "Keep remarks respectful so nobody gets out of line." },
+    { term: "give the green light", tag: "Idiom", emoji: "🟢", meaning: "ruxsat bermoq, boshlashga izn bermoq", example: "The organizer gave the green light to launch the quiz." },
+
+    /* 4-To'plam: Idioms */
+    { term: "give someone the benefit of the doubt", tag: "Idiom", emoji: "🤝", meaning: "dalil yetarli bo‘lmasa ham odamga ishonch bildirish", example: "Give someone the benefit of the doubt until facts show otherwise." },
+    { term: "go down in flames", tag: "Idiom", emoji: "🔥", meaning: "keskin/shov-shuvli muvaffaqiyatsizlikka uchramoq", example: "Unprepared plans often go down in flames." },
+    { term: "go for broke", tag: "Idiom", emoji: "🚀", meaning: "borini tikib, bor kuch bilan harakat qilmoq", example: "In the final sprint, the team went for broke." },
+    { term: "go out on a limb", tag: "Idiom", emoji: "🌳", meaning: "tavakkal qilib, qo‘llab-quvvatlovsiz fikr/ishga kirishmoq", example: "She went out on a limb and suggested a bold idea." },
+    { term: "go to town", tag: "Idiom", emoji: "🎨", meaning: "biror ishga bor kuch va ishtiyoq bilan kirishmoq", example: "Once the outline was ready, they went to town on the slides." },
+    { term: "have a bone to pick with someone", tag: "Idiom", emoji: "💬", meaning: "hal qilinmagan shikoyat/noroziligi bo‘lmoq", example: "I have a bone to pick with you about the missing notes." },
+    { term: "have a chip on one's shoulder", tag: "Idiom", emoji: "⚡", meaning: "o‘tmishdagi xafagarchilik sababli tez xafa bo‘ladigan/janjalkash bo‘lmoq", example: "Try not to carry a chip on your shoulder into new tasks." },
+    { term: "have a finger in every pie", tag: "Idiom", emoji: "🥧", meaning: "hamma ishga aralashib yurmoq", example: "She seems to have a finger in every pie at school." },
+    { term: "have an ace up one's sleeve", tag: "Idiom", emoji: "🃏", meaning: "yashirin foydali reja yoki ustunlikka ega bo‘lmoq", example: "Having extra examples ready is like an ace up your sleeve." },
+    { term: "have one's head in the clouds", tag: "Idiom", emoji: "☁️", meaning: "xayolparast bo‘lmoq, voqelikdan uzoq bo‘lmoq", example: "Stay grounded in practice rather than having your head in the clouds." },
+    { term: "hear it through the grapevine", tag: "Idiom", emoji: "🍇", meaning: "mish-mish yoki norasmiy manbadan eshitmoq", example: "I heard through the grapevine that the room changed." },
+    { term: "hit below the belt", tag: "Idiom", emoji: "⚠️", meaning: "adolatsiz yoki pastkashlik bilan zarba bermoq", example: "Personal attacks in a debate hit below the belt." },
+    { term: "hit the hay / hit the sack", tag: "Idiom", emoji: "🛏️", meaning: "uxlashga yotmoq", example: "It is late—time to hit the hay and rest." },
+    { term: "hit the road", tag: "Idiom", emoji: "🛣️", meaning: "yo‘lga chiqmoq", example: "We need to hit the road early tomorrow morning." },
+    { term: "hold one's horses", tag: "Idiom", emoji: "🐎", meaning: "shoshmay turmoq, sabr qilmoq", example: "Hold your horses and read the question twice." },
+    { term: "in the nick of time", tag: "Idiom", emoji: "⏱️", meaning: "ayni vaqtida, sal qolganda ulgurib", example: "We saved the file in the nick of time." },
+    { term: "in the same boat", tag: "Idiom", emoji: "🚢", meaning: "bir xil vaziyatda", example: "Everyone learning a new language is in the same boat at first." },
+    { term: "it takes two to tango", tag: "Idiom", emoji: "🤝", meaning: "muammo yoki kelishmovchilikda ikki tomonning ham hissasi bor", example: "In most team misunderstandings, it takes two to tango." },
+    { term: "jump the gun", tag: "Idiom", emoji: "🏃", meaning: "vaqtdan oldin shoshilib harakat boshlamoq", example: "Wait for the full prompt so you do not jump the gun." },
+    { term: "keep one's chin up", tag: "Idiom", emoji: "💪", meaning: "ruhni tushirmaslik, bardoshli bo‘lish", example: "Keep your chin up—one tough test does not define you." },
+    { term: "keep one's fingers crossed", tag: "Idiom", emoji: "🤞", meaning: "omad tilab, yaxshi natijaga umid qilmoq", example: "We are keeping our fingers crossed for your results." },
+    { term: "keep tabs on", tag: "Idiom", emoji: "📋", meaning: "diqqat bilan kuzatib/nazorat qilib bormoq", example: "Keep tabs on which topics still need extra drills." },
+    { term: "kick the bucket", tag: "Idiom", emoji: "💬", meaning: "vafot etmoq (norasmiy/hazil)", example: "In informal English, kick the bucket is a slang idiom for dying." },
+    { term: "know the ropes", tag: "Idiom", emoji: "🧭", meaning: "ishning nozik jihatlarini/tartibini yaxshi bilmoq", example: "After two weeks, she really knew the ropes." },
+    { term: "leave no stone unturned", tag: "Idiom", emoji: "🔍", meaning: "barcha imkoniyat va yo‘llarni sinab ko‘rmoq", example: "Leave no stone unturned when preparing for an important exam." },
+    { term: "let sleeping dogs lie", tag: "Idiom", emoji: "🐕", meaning: "tinch turgan muammoni qo‘zg‘amaslik", example: "Since the issue is settled, let sleeping dogs lie." },
+    { term: "level playing field", tag: "Idiom", emoji: "⚖️", meaning: "hamma uchun teng sharoit", example: "Clear rules create a level playing field for all participants." },
+    { term: "live and learn", tag: "Idiom", emoji: "📖", meaning: "tajriba orqali o‘rganib borish", example: "We missed that detail once—live and learn!" },
+    { term: "long shot", tag: "Idiom", emoji: "🎯", meaning: "muvaffaqiyat ehtimoli past, lekin urinishga arziydigan ish", example: "It was a long shot, yet we tried anyway." },
+    { term: "make a long story short", tag: "Idiom", emoji: "✂️", meaning: "qisqasi, gapning qisqasi", example: "To make a long story short, the plan worked." },
+    { term: "make ends meet", tag: "Idiom", emoji: "💼", meaning: "daromad bilan ro‘zg‘or/xarajatlarni zo‘rg‘a yetkazmoq", example: "Careful planning helps families make ends meet." },
+    { term: "make waves", tag: "Idiom", emoji: "🌊", meaning: "odatiy tartibni buzib, shovqin/munozara uyg‘otmoq", example: "Her bold project really made waves at school." },
+    { term: "method to one's madness", tag: "Idiom", emoji: "🧠", meaning: "g‘alati ko‘ringan ishning ham o‘z mantiqi/rejasi borligi", example: "His color-coded notes looked unusual, but there was a method to his madness." },
+    { term: "miss the mark", tag: "Idiom", emoji: "🎯", meaning: "maqsadga erisha olmaslik, to‘g‘ri tushunmaslik", example: "The first draft missed the mark slightly, so we revised it." },
+    { term: "move the goalposts", tag: "Idiom", emoji: "🥅", meaning: "jarayon davomida qoida yoki talablarni o‘zgartirib yubormoq", example: "Changing criteria mid-way feels like moving the goalposts." },
+    { term: "nip something in the bud", tag: "Idiom", emoji: "🌱", meaning: "muammoni boshlanishidayoq bartaraf etmoq", example: "Fix small misconceptions early to nip them in the bud." },
+    { term: "no pain, no gain", tag: "Idiom", emoji: "🏋️", meaning: "mashaqqatsiz natija bo‘lmaydi", example: "Mastering tough topics takes effort—no pain, no gain." },
+    { term: "off the cuff", tag: "Idiom", emoji: "🎤", meaning: "tayyorgarliksiz, kutilmaganda improvizatsiya qilib", example: "She gave a clear summary off the cuff." },
+    { term: "on cloud nine", tag: "Idiom", emoji: "☁️", meaning: "haddan tashqari xursand, baxtiyor", example: "He was on cloud nine after seeing his improved score." },
+    { term: "on thin ice", tag: "Idiom", emoji: "🧊", meaning: "xavfli, qaltis vaziyatda", example: "Leaving everything to the last night puts you on thin ice." },
+    { term: "once bitten, twice shy", tag: "Idiom", emoji: "🛡️", meaning: "bir marta kuygan odam ehtiyotkor bo‘lib qoladi", example: "After losing unsaved work once, she backs up files automatically." },
+    { term: "out of the woods", tag: "Idiom", emoji: "🌲", meaning: "eng xavfli/qiyin bosqichdan chiqib olmoq", example: "We are not completely out of the woods yet, so keep reviewing." },
+    { term: "paint the town red", tag: "Idiom", emoji: "🎉", meaning: "qattiq bayram qilmoq, ko‘ngil yozmoq", example: "After finals ended, the group went out to paint the town red." },
+    { term: "pass the buck", tag: "Idiom", emoji: "🔀", meaning: "javobgarlikni boshqasiga ag‘darmoq", example: "Good leaders own mistakes instead of passing the buck." },
+    { term: "play it by ear", tag: "Idiom", emoji: "🎵", meaning: "oldindan reja qilmasdan, vaziyatga qarab ish tutmoq", example: "We have a loose outline and will play the rest by ear." },
+    { term: "pull oneself together", tag: "Idiom", emoji: "💪", meaning: "o‘zini qo‘lga olmoq, xotirjam bo‘lmoq", example: "Take a deep breath, pull yourself together, and begin." },
+    { term: "put one's foot in one's mouth", tag: "Idiom", emoji: "😅", meaning: "bexosdan noo‘rin/noqulay gap aytib qo‘ymoq", example: "He put his foot in his mouth by speaking before checking." },
+    { term: "read someone's mind", tag: "Idiom", emoji: "🧠", meaning: "kimningdir nima o‘ylayotganini oldindan sezmoq", example: "It felt like you read my mind with that example!" },
+    { term: "ring a bell", tag: "Idiom", emoji: "🔔", meaning: "tanish tuyulmoq, xotirada bir narsani eslatmoq", example: "That term rings a bell from last week’s reading." },
+    { term: "rub salt in the wound", tag: "Idiom", emoji: "🧂", meaning: "yaraga tuz sepmoq, og‘riqni kuchaytirmoq", example: "Complaining after a tough loss only rubs salt in the wound." }
+  ];
+
+  const RAW_COLLOCATIONS = [
+    { term: "accountable to", tag: "Collocation", emoji: "📋", meaning: "...oldida javobgar", example: "Every member is accountable to the team goals." },
+    { term: "achieve a goal", tag: "Collocation", emoji: "🎯", meaning: "maqsadga erishmoq", example: "Break a big target into steps to achieve a goal." },
+    { term: "acquire knowledge", tag: "Collocation", emoji: "🧠", meaning: "bilim egallamoq", example: "Curiosity helps you acquire knowledge faster." },
+    { term: "address an issue", tag: "Collocation", emoji: "🛠️", meaning: "masalani hal qilmoq / hal etishga kirishmoq", example: "We should address an issue before it grows." },
+    { term: "adverse effect", tag: "Collocation", emoji: "⚠️", meaning: "salbiy ta’sir", example: "Skipping meals can have an adverse effect on focus." },
+    { term: "allocate resources", tag: "Collocation", emoji: "🗂️", meaning: "resurs taqsimlamoq", example: "Allocate resources wisely across all subjects." },
+    { term: "ample opportunity", tag: "Collocation", emoji: "🚪", meaning: "yetarli imkoniyat", example: "Students have ample opportunity to practice speaking." },
+    { term: "attach importance", tag: "Collocation", emoji: "⭐", meaning: "ahamiyat bermoq", example: "Teachers attach great importance to clear logic." },
+    { term: "bear in mind", tag: "Collocation", emoji: "💡", meaning: "yodda tutmoq", example: "Bear in mind that accuracy matters more than speed." },
+    { term: "bitter cold", tag: "Collocation", emoji: "🥶", meaning: "qattiq sovuq", example: "Winter mornings can bring bitter cold." },
+    { term: "break a habit", tag: "Collocation", emoji: "🔄", meaning: "odatni tashlamoq", example: "It takes patience to break a bad habit." },
+    { term: "bridge the gap", tag: "Collocation", emoji: "🌉", meaning: "farqni yo‘qotmoq / tafovutni bartaraf etmoq", example: "Extra practice helps bridge the gap between levels." },
+    { term: "cast doubt", tag: "Collocation", emoji: "❓", meaning: "shubha uyg‘otmoq", example: "Missing evidence can cast doubt on a claim." },
+    { term: "cease operations", tag: "Collocation", emoji: "⏸️", meaning: "faoliyatni to‘xtatmoq", example: "The system temporarily ceased operations for updates." },
+    { term: "circumvent a problem", tag: "Collocation", emoji: "🧭", meaning: "muammoni aylanib o‘tmoq", example: "Smart planning helps circumvent a problem early." },
+    { term: "commit a crime", tag: "Collocation", emoji: "⚖️", meaning: "jinoyat sodir etmoq", example: "Laws exist to deter people from committing a crime." },
+    { term: "conduct research", tag: "Collocation", emoji: "🔬", meaning: "tadqiqot o‘tkazmoq", example: "They conducted research on effective study habits." },
+    { term: "confer a benefit", tag: "Collocation", emoji: "🎁", meaning: "foyda keltirmoq", example: "Reading widely confers a clear benefit." },
+    { term: "considerable amount", tag: "Collocation", emoji: "📦", meaning: "anchagina miqdor", example: "She spent a considerable amount of time practicing." },
+    { term: "counter an argument", tag: "Collocation", emoji: "💬", meaning: "e’tirozga javob qaytarmoq", example: "Use strong facts to counter an argument." },
+    { term: "crucial role", tag: "Collocation", emoji: "🔑", meaning: "hal qiluvchi rol", example: "Revision plays a crucial role in retention." },
+    { term: "curb inflation", tag: "Collocation", emoji: "📉", meaning: "inflyatsiyani jilovlamoq", example: "Policies aim to curb inflation over time." },
+    { term: "deeply rooted", tag: "Collocation", emoji: "🌳", meaning: "chuqur ildiz otgan", example: "Good habits become deeply rooted with repetition." },
+    { term: "deliver a speech", tag: "Collocation", emoji: "🎤", meaning: "nutq so‘zlamoq", example: "Practice helps you deliver a speech confidently." },
+    { term: "deteriorate rapidly", tag: "Collocation", emoji: "📉", meaning: "tez yomonlashmoq", example: "Conditions can deteriorate rapidly if neglected." },
+    { term: "devise a strategy", tag: "Collocation", emoji: "♟️", meaning: "strategiya ishlab chiqmoq", example: "Devise a strategy before starting difficult tasks." },
+    { term: "dispense with", tag: "Collocation", emoji: "🧹", meaning: "voz kechmoq, ishlatmaslik", example: "We can dispense with unnecessary steps." },
+    { term: "draw a parallel", tag: "Collocation", emoji: "🔗", meaning: "o‘xshashlik o‘tkazmoq", example: "The writer draws a parallel between two events." },
+    { term: "drive innovation", tag: "Collocation", emoji: "🚀", meaning: "innovatsiyani harakatlantirmoq", example: "New tools often drive innovation in education." },
+    { term: "enact legislation", tag: "Collocation", emoji: "📜", meaning: "qonun qabul qilmoq", example: "Parliament enacted legislation to protect data." },
+    { term: "engage in debate", tag: "Collocation", emoji: "🗣️", meaning: "bahsga kirishmoq", example: "Students engage in debate to sharpen reasoning." },
+    { term: "enormous pressure", tag: "Collocation", emoji: "🏋️", meaning: "ulkan bosim", example: "Preparation reduces enormous pressure on exam day." },
+    { term: "entail risks", tag: "Collocation", emoji: "⚠️", meaning: "xavf tug‘dirmoq", example: "Every bold project can entail risks." },
+    { term: "exert influence", tag: "Collocation", emoji: "🌊", meaning: "ta’sir o‘tkazmoq", example: "Role models exert a strong influence on youth." },
+    { term: "foster creativity", tag: "Collocation", emoji: "🎨", meaning: "ijodkorlikni rivojlantirmoq", example: "Open projects help foster creativity." },
+    { term: "foster innovation", tag: "Collocation", emoji: "💡", meaning: "innovatsiyani rivojlantirmoq", example: "Collaborative teams foster innovation." },
+    { term: "fulfill an obligation", tag: "Collocation", emoji: "✅", meaning: "majburiyatni bajarmoq", example: "Everyone fulfills an obligation to the group." },
+    { term: "gain momentum", tag: "Collocation", emoji: "⚡", meaning: "tezlashmoq, jadallashmoq", example: "Your progress gains momentum after the first week." },
+    { term: "garner support", tag: "Collocation", emoji: "🙌", meaning: "qo‘llab-quvvatlov qozonmoq", example: "Clear ideas garner support from peers." },
+    { term: "grave concern", tag: "Collocation", emoji: "😟", meaning: "jiddiy xavotir", example: "Pollution remains a grave concern globally." },
+    { term: "hinder progress", tag: "Collocation", emoji: "🚧", meaning: "taraqqiyotga to‘sqinlik qilmoq", example: "Distractions hinder progress during study hours." },
+    { term: "impose sanctions", tag: "Collocation", emoji: "🚫", meaning: "sanksiya joriy etmoq", example: "Authorities may impose sanctions for violations." },
+    { term: "incentivize growth", tag: "Collocation", emoji: "📈", meaning: "o‘sishni rag‘batlantirmoq", example: "Clear milestones incentivize growth." },
+    { term: "incur costs", tag: "Collocation", emoji: "💳", meaning: "xarajatga tushmoq", example: "Poor planning can incur extra costs." },
+    { term: "indispensable tool", tag: "Collocation", emoji: "🧰", meaning: "ajralmas vosita", example: "A good dictionary is an indispensable tool." },
+    { term: "inflict damage", tag: "Collocation", emoji: "💥", meaning: "zarar yetkazmoq", example: "Severe storms can inflict damage on crops." },
+    { term: "inherent risk", tag: "Collocation", emoji: "🔍", meaning: "tabiiy/ichki xavf", example: "Every choice carries an inherent risk." },
+    { term: "initiate reform", tag: "Collocation", emoji: "🌱", meaning: "islohot boshlamoq", example: "Leaders initiated reform to modernize learning." },
+    { term: "keen observer", tag: "Collocation", emoji: "👁️", meaning: "ziyrak kuzatuvchi", example: "A keen observer notices subtle patterns." },
+    { term: "lay the foundation", tag: "Collocation", emoji: "🧱", meaning: "poydevor qo‘ymoq", example: "Basic skills lay the foundation for advanced work." },
+    { term: "mitigate harm", tag: "Collocation", emoji: "🛡️", meaning: "zararni kamaytirmoq", example: "Safety checks help mitigate harm." },
+    { term: "make a significant impact", tag: "Collocation", emoji: "🌟", meaning: "sezilarli ta’sir ko‘rsatmoq", example: "Daily practice makes a significant impact." },
+    { term: "pose a threat", tag: "Collocation", emoji: "🚨", meaning: "xavf tug‘dirmoq", example: "Misinformation can pose a threat to accuracy." },
+    { term: "raise awareness", tag: "Collocation", emoji: "📢", meaning: "xabardorlikni oshirmoq", example: "Campaigns help raise awareness among students." },
+    { term: "draw a conclusion", tag: "Collocation", emoji: "📝", meaning: "xulosa chiqarmoq", example: "Draw a conclusion based on the evidence." },
+    { term: "meet a deadline", tag: "Collocation", emoji: "⏰", meaning: "muddatga ulgurmoq", example: "Working steadily helps you meet a deadline." },
+    { term: "take into account", tag: "Collocation", emoji: "🧮", meaning: "hisobga olmoq", example: "Take every detail into account before answering." },
+    { term: "heavy traffic", tag: "Collocation", emoji: "🚗", meaning: "tirband yo‘l harakati", example: "Leave early to avoid heavy traffic." },
+    { term: "keen interest", tag: "Collocation", emoji: "✨", meaning: "katta qiziqish", example: "She shows a keen interest in languages." },
+    { term: "stark contrast", tag: "Collocation", emoji: "🌓", meaning: "keskin farq", example: "There is a stark contrast between the two graphs." },
+
+    /* 3-To'plam: Collocations */
+    { term: "launch a product", tag: "Collocation", emoji: "🚀", meaning: "mahsulotni bozorga chiqarmoq", example: "The team prepared carefully to launch a product on time." },
+    { term: "lead to a decline", tag: "Collocation", emoji: "📉", meaning: "pasayishga olib kelmoq", example: "Lack of practice can lead to a decline in fluency." },
+    { term: "level of proficiency", tag: "Collocation", emoji: "📊", meaning: "bilim/ko‘nikma darajasi", example: "Mock tests help measure your level of proficiency." },
+    { term: "livable wage", tag: "Collocation", emoji: "💼", meaning: "yashash uchun yetarli ish haqi", example: "Economic reports often examine a livable wage." },
+    { term: "long-term impact", tag: "Collocation", emoji: "⏳", meaning: "uzoq muddatli ta’sir", example: "Good study habits have a long-term impact." },
+    { term: "lucrative market", tag: "Collocation", emoji: "💹", meaning: "daromadli bozor", example: "Digital tools have opened a lucrative market." },
+    { term: "make a concession", tag: "Collocation", emoji: "🤝", meaning: "yon bosmoq, imtiyoz bermoq", example: "Both sides agreed to make a concession to reach a deal." },
+    { term: "make a distinction", tag: "Collocation", emoji: "🔍", meaning: "farq ajratmoq", example: "Make a distinction between similar-looking words." },
+    { term: "make an effort", tag: "Collocation", emoji: "💪", meaning: "harakat qilmoq", example: "Make an effort to review ten items every day." },
+    { term: "make progress", tag: "Collocation", emoji: "⬆️", meaning: "oldinga siljimoq, yutuqqa erishmoq", example: "You make progress whenever you learn from an error." },
+    { term: "meet criteria", tag: "Collocation", emoji: "✅", meaning: "mezonlarga javob bermoq", example: "Check that your essay meets all grading criteria." },
+    { term: "meet demand", tag: "Collocation", emoji: "📦", meaning: "talabni qondirmoq", example: "Updated guides help meet demand for clear examples." },
+    { term: "mount a campaign", tag: "Collocation", emoji: "📣", meaning: "kampaniya boshlamoq", example: "Students mounted a campaign to promote reading." },
+    { term: "mutual respect", tag: "Collocation", emoji: "🤝", meaning: "o‘zaro hurmat", example: "Mutual respect keeps group work productive." },
+    { term: "narrow the divide", tag: "Collocation", emoji: "🌉", meaning: "tafovutni qisqartirmoq", example: "Shared resources help narrow the divide between learners." },
+    { term: "neglect duties", tag: "Collocation", emoji: "⚠️", meaning: "vazifalarni bajarmay qo‘ymoq", example: "Do not neglect duties when taking on new projects." },
+    { term: "notable exception", tag: "Collocation", emoji: "⭐", meaning: "e’tiborga molik istisno", example: "That rule applies broadly with one notable exception." },
+    { term: "obtain consent", tag: "Collocation", emoji: "📜", meaning: "rozilik olmoq", example: "Always obtain consent before sharing others' details." },
+    { term: "overcome obstacles", tag: "Collocation", emoji: "⛰️", meaning: "to‘siqlarni yengib o‘tmoq", example: "Persistence helps you overcome obstacles in study." },
+    { term: "pave the way", tag: "Collocation", emoji: "🛣️", meaning: "yo‘l ochmoq, zamin yaratmoq", example: "Strong basics pave the way for advanced topics." },
+    { term: "peak performance", tag: "Collocation", emoji: "🏆", meaning: "eng yuqori natija/samaradorlik", example: "Rest and preparation support peak performance on test day." },
+    { term: "pervasive influence", tag: "Collocation", emoji: "🌐", meaning: "keng yoyilgan ta’sir", example: "Digital media has a pervasive influence on daily life." },
+    { term: "pose a challenge", tag: "Collocation", emoji: "🧩", meaning: "qiyinchilik tug‘dirmoq", example: "Time pressure can pose a challenge in reading sections." },
+    { term: "potential hazard", tag: "Collocation", emoji: "🚨", meaning: "ehtimoliy xavf", example: "Always note any potential hazard before starting." },
+    { term: "prioritize tasks", tag: "Collocation", emoji: "📋", meaning: "vazifalarni ustuvorlikka ko‘ra tartiblamoq", example: "Prioritize tasks so urgent topics come first." },
+    { term: "profound effect", tag: "Collocation", emoji: "💡", meaning: "chuqur ta’sir", example: "Reading widely has a profound effect on vocabulary." },
+    { term: "prompt action", tag: "Collocation", emoji: "⚡", meaning: "tezkor harakat", example: "Small problems are easier to fix with prompt action." },
+    { term: "propose a solution", tag: "Collocation", emoji: "🛠️", meaning: "yechim taklif qilmoq", example: "Propose a solution supported by clear reasons." },
+    { term: "protect intellectual property", tag: "Collocation", emoji: "🔒", meaning: "intellektual mulkni himoya qilmoq", example: "Creators protect intellectual property and original work." },
+    { term: "provide insight", tag: "Collocation", emoji: "🔎", meaning: "tushuncha/tasavvur bermoq", example: "Reviewing past errors provides insight into weak spots." },
+    { term: "pursue a career", tag: "Collocation", emoji: "🎓", meaning: "kasbiy faoliyat olib bormoq", example: "She plans to pursue a career in technology." },
+    { term: "raise standards", tag: "Collocation", emoji: "📈", meaning: "standartlarni oshirmoq", example: "Practice sets help raise standards across the class." },
+    { term: "rapid urbanization", tag: "Collocation", emoji: "🏙️", meaning: "tez sur’atlardagi urbanizatsiya", example: "Rapid urbanization shapes modern city planning." },
+    { term: "reach a consensus", tag: "Collocation", emoji: "🤝", meaning: "umumiy kelishuvga erishmoq", example: "The members reached a consensus on the schedule." },
+    { term: "reap benefits", tag: "Collocation", emoji: "🌱", meaning: "samarasini ko‘rmoq, foyda olmoq", example: "You reap benefits from consistent daily review." },
+    { term: "reduce emissions", tag: "Collocation", emoji: "♻️", meaning: "chiqindilarni kamaytirmoq", example: "Cleaner transport helps reduce emissions." },
+    { term: "refute a claim", tag: "Collocation", emoji: "⚖️", meaning: "da’voni rad etmoq", example: "Use solid facts to refute a claim in a debate." },
+    { term: "rely heavily on", tag: "Collocation", emoji: "🔗", meaning: "...ga kuchli tayanmoq", example: "Do not rely heavily on guesswork during exams." },
+    { term: "remedy a situation", tag: "Collocation", emoji: "🧰", meaning: "vaziyatni tuzatmoq", example: "Extra review can remedy a situation after a low score." },
+    { term: "render assistance", tag: "Collocation", emoji: "🙌", meaning: "yordam ko‘rsatmoq", example: "Volunteers rendered assistance to newcomers." },
+    { term: "resolve a dispute", tag: "Collocation", emoji: "🕊️", meaning: "nizoni hal qilmoq", example: "Calm discussion helped resolve a dispute quickly." },
+    { term: "restore order", tag: "Collocation", emoji: "🗂️", meaning: "tartibni tiklamoq", example: "Sorting notes helped restore order before the test." },
+    { term: "restrict access", tag: "Collocation", emoji: "🔐", meaning: "kirishni cheklamoq", example: "Admin keys restrict access to management settings." },
+    { term: "retain talent", tag: "Collocation", emoji: "🌟", meaning: "iste’dodli kadrlarni saqlab qolmoq", example: "Supportive teams attract and retain talent." },
+    { term: "severe shortage", tag: "Collocation", emoji: "⏳", meaning: "keskin tanqislik", example: "Poor planning creates a severe shortage of time." },
+    { term: "shed light on", tag: "Collocation", emoji: "💡", meaning: "...ga oydinlik kiritmoq", example: "A clear example sheds light on a tricky rule." },
+    { term: "shift focus", tag: "Collocation", emoji: "🧭", meaning: "e’tiborni boshqa tomonga burmoq", example: "Shift focus to your weakest topic for thirty minutes." },
+    { term: "spark controversy", tag: "Collocation", emoji: "💬", meaning: "bahs-munozara qo‘zg‘atmoq", example: "The proposal sparked controversy among students." },
+    { term: "stem the tide", tag: "Collocation", emoji: "🛑", meaning: "oqimni to‘xtatmoq, yoyilishini tiymoq", example: "Early habits stem the tide of last-minute panic." },
+    { term: "strive for excellence", tag: "Collocation", emoji: "🏅", meaning: "mukammallikka intilmoq", example: "Strive for excellence one steady step at a time." },
+
+    /* 4-To'plam: Collocations */
+    { term: "substantiate a claim", tag: "Collocation", emoji: "📜", meaning: "da’voni dalil bilan asoslamoq", example: "Always substantiate a claim with concrete evidence." },
+    { term: "sustain economic growth", tag: "Collocation", emoji: "📈", meaning: "iqtisodiy o‘sishni saqlab qolmoq", example: "Education helps sustain economic growth over time." },
+    { term: "take a stand", tag: "Collocation", emoji: "📌", meaning: "aniq pozitsiya egallamoq", example: "In an opinion essay, take a stand and support it." },
+    { term: "take measures", tag: "Collocation", emoji: "🛡️", meaning: "choralar ko‘rmoq", example: "Take measures early to avoid exam-day stress." },
+    { term: "take priority", tag: "Collocation", emoji: "⭐", meaning: "ustuvor ahamiyat kasb etmoq", example: "Core subjects take priority during test weeks." },
+    { term: "tangible results", tag: "Collocation", emoji: "🏆", meaning: "aniq, sezilarli natijalar", example: "Focused daily practice yields tangible results." },
+    { term: "tap into a market", tag: "Collocation", emoji: "🌐", meaning: "yangi bozorga kirib bormoq", example: "Mobile apps help creators tap into a wider market." },
+    { term: "throw light on", tag: "Collocation", emoji: "💡", meaning: "masalaga oydinlik kiritmoq", example: "The chart throws light on the main pattern." },
+    { term: "tide over", tag: "Collocation", emoji: "🛟", meaning: "qiyin davrdan olib chiqmoq", example: "Good notes will tide you over during busy weeks." },
+    { term: "trigger a debate", tag: "Collocation", emoji: "🗣️", meaning: "munozara qo‘zg‘atmoq", example: "The article triggered a debate on screen habits." },
+    { term: "undergo transformation", tag: "Collocation", emoji: "🔄", meaning: "o‘zgarish/transformatsiyani boshdan kechirmoq", example: "Study routines undergo transformation as goals grow." },
+    { term: "undermine confidence", tag: "Collocation", emoji: "⚠️", meaning: "ishonchga putur yetkazmoq", example: "Harsh self-criticism can undermine confidence." },
+    { term: "unprecedented scale", tag: "Collocation", emoji: "🌍", meaning: "misli ko‘rilmagan ko‘lam", example: "Online learning expanded on an unprecedented scale." },
+    { term: "uphold principles", tag: "Collocation", emoji: "⚖️", meaning: "tamoyillarga sodiq qolmoq", example: "Fair teams uphold principles of honesty and respect." },
+    { term: "vast majority", tag: "Collocation", emoji: "👥", meaning: "katta ko‘pchilik", example: "The vast majority of students found the guide helpful." },
+    { term: "viable alternative", tag: "Collocation", emoji: "🔀", meaning: "hayotiy/ishlaydigan muqobil", example: "Digital flashcards are a viable alternative to paper cards." },
+    { term: "widespread adoption", tag: "Collocation", emoji: "📲", meaning: "keng ko‘lamda qabul qilinish/qo‘llanilish", example: "Widespread adoption of new tools takes clear training." },
+    { term: "yield results", tag: "Collocation", emoji: "🌾", meaning: "natija bermoq", example: "Patient repetition eventually yields results." },
+    { term: "zero-sum game", tag: "Collocation", emoji: "⚖️", meaning: "yutqazish hisobiga yutish vaziyati", example: "Learning together is not a zero-sum game—everyone can grow." },
+    { term: "abundant resources", tag: "Collocation", emoji: "📚", meaning: "mo‘l-ko‘l resurslar", example: "Learners today have abundant resources for self-study." },
+    { term: "acute shortage", tag: "Collocation", emoji: "⏳", meaning: "keskin tanqislik", example: "An acute shortage of time makes planning vital." },
+    { term: "adhere strictly", tag: "Collocation", emoji: "📏", meaning: "qat’iy rioya qilmoq", example: "Adhere strictly to the time limit during mock tests." },
+    { term: "alleviate poverty", tag: "Collocation", emoji: "🌱", meaning: "qashshoqlikni kamaytirmoq", example: "Access to skills helps alleviate poverty." },
+    { term: "ambitious target", tag: "Collocation", emoji: "🏔️", meaning: "ulkan maqsad", example: "An ambitious target works best with daily milestones." },
+    { term: "amicable settlement", tag: "Collocation", emoji: "🕊️", meaning: "tinch/do‘stona kelishuv", example: "They reached an amicable settlement after talking." },
+    { term: "arduous task", tag: "Collocation", emoji: "⛰️", meaning: "mashaqqatli vazifa", example: "Building fluency is an arduous task at first." },
+    { term: "articulate an idea", tag: "Collocation", emoji: "🎤", meaning: "fikrni aniq ifodalamoq", example: "Practice helps you articulate an idea without hesitation." },
+    { term: "attain fluency", tag: "Collocation", emoji: "🌟", meaning: "ravon gapirish darajasiga yetmoq", example: "Regular speaking helps attain fluency over time." },
+    { term: "augment income", tag: "Collocation", emoji: "💹", meaning: "daromadni oshirmoq", example: "New skills can help augment income later in life." },
+    { term: "avert a crisis", tag: "Collocation", emoji: "🛡️", meaning: "inqirozning oldini olmoq", example: "Early planning can avert a crisis before exams." },
+    { term: "bear responsibility", tag: "Collocation", emoji: "📋", meaning: "javobgarlikni zimmasiga olmoq", example: "Each team member bears responsibility for their part." },
+    { term: "bolster confidence", tag: "Collocation", emoji: "💪", meaning: "ishonchni mustahkamlamoq", example: "Solving practice sets bolsters confidence." },
+    { term: "broaden horizons", tag: "Collocation", emoji: "🌍", meaning: "dunyoqarashni kengaytirmoq", example: "Reading across cultures broadens horizons." },
+    { term: "burden of proof", tag: "Collocation", emoji: "⚖️", meaning: "isbotlash majburiyati", example: "The burden of proof rests on the argument’s claim." },
+    { term: "capitalize on an opportunity", tag: "Collocation", emoji: "🚀", meaning: "imkoniyatdan unumli foydalanmoq", example: "Capitalize on an opportunity whenever a mentor offers feedback." },
+    { term: "catalyst for change", tag: "Collocation", emoji: "🔥", meaning: "o‘zgarish uchun turtki", example: "A clear goal can act as a catalyst for change." },
+    { term: "compelling evidence", tag: "Collocation", emoji: "🔎", meaning: "ishonchli dalil", example: "Support your essay with compelling evidence." },
+    { term: "comprehensive review", tag: "Collocation", emoji: "📖", meaning: "har tomonlama ko‘rib chiqish", example: "Do a comprehensive review before the final exam." },
+    { term: "conducive environment", tag: "Collocation", emoji: "🌤️", meaning: "qulay muhit", example: "A calm desk creates a conducive environment for focus." },
+    { term: "consolidate gains", tag: "Collocation", emoji: "🧱", meaning: "erishilgan yutuqlarni mustahkamlamoq", example: "Reviewing old topics helps consolidate gains." },
+    { term: "constitute a threat", tag: "Collocation", emoji: "🚨", meaning: "xavf tug‘dirmoq", example: "Constant distraction can constitute a threat to goals." },
+    { term: "curtail spending", tag: "Collocation", emoji: "✂️", meaning: "xarajatlarni qisqartirmoq", example: "They curtailed spending to save for equipment." },
+    { term: "deepen understanding", tag: "Collocation", emoji: "🧠", meaning: "tushunishni chuqurlashtirmoq", example: "Explaining a concept to someone else deepens understanding." },
+    { term: "deplete reserves", tag: "Collocation", emoji: "🔋", meaning: "zaxiralarni kamaytirmoq", example: "Working non-stop depletes energy reserves." },
+    { term: "deter misconduct", tag: "Collocation", emoji: "🛑", meaning: "qoidabuzarlikning oldini olmoq", example: "Clear expectations help deter misconduct." },
+    { term: "disseminate information", tag: "Collocation", emoji: "📡", meaning: "ma’lumot tarqatmoq", example: "The group disseminated helpful study tips to peers." },
+    { term: "divergent views", tag: "Collocation", emoji: "🔀", meaning: "turlicha/farqli qarashlar", example: "Comparing divergent views makes discussions richer." },
+    { term: "draw attention to", tag: "Collocation", emoji: "👉", meaning: "e’tiborni ...ga qaratmoq", example: "The note draws attention to a common mistake." },
+    { term: "ease restrictions", tag: "Collocation", emoji: "🔓", meaning: "cheklovlarni yumshatmoq", example: "Officials decided to ease restrictions gradually." },
+    { term: "embrace change", tag: "Collocation", emoji: "🌱", meaning: "o‘zgarishni qabul qilmoq", example: "Learners who embrace change adapt faster to new tools." }
+  ];
+
+  const RAW_PHRASALS = [
+    { term: "abide by", tag: "Phrasal Verb", emoji: "📜", meaning: "qoidaga/qonunga rioya qilmoq", example: "All participants must abide by the rules." },
+    { term: "account for", tag: "Phrasal Verb", emoji: "📊", meaning: "sabab bo‘lmoq, ulushini tashkil etmoq", example: "Listening and reading account for half the score." },
+    { term: "act on", tag: "Phrasal Verb", emoji: "⚡", meaning: "...ga asoslanib harakat qilmoq", example: "Act on useful feedback right away." },
+    { term: "add up", tag: "Phrasal Verb", emoji: "🧮", meaning: "mantiqan to‘g‘ri chiqmoq, yig‘ilmoq", example: "Those numbers do not quite add up." },
+    { term: "back down", tag: "Phrasal Verb", emoji: "🛑", meaning: "fikridan/talabidan chekinmoq", example: "He refused to back down from a fair point." },
+    { term: "back up", tag: "Phrasal Verb", emoji: "💾", meaning: "qo‘llab-quvvatlamoq, zaxira nusxa olmoq", example: "Always back up your notes and files." },
+    { term: "bail out", tag: "Phrasal Verb", emoji: "🛟", meaning: "moliyaviy qutqarmoq, chiqarib olmoq", example: "Emergency funds helped bail out the project." },
+    { term: "bank on", tag: "Phrasal Verb", emoji: "🤝", meaning: "...ga umid bog‘lamoq, ishonmoq", example: "You can bank on steady preparation." },
+    { term: "bear out", tag: "Phrasal Verb", emoji: "✅", meaning: "tasdiqlamoq, isbotlamoq", example: "Test results bore out our expectations." },
+    { term: "blow over", tag: "Phrasal Verb", emoji: "🍃", meaning: "o‘tib ketmoq, tinchimoq (mojaro/muammo)", example: "The disagreement soon blew over." },
+    { term: "boil down to", tag: "Phrasal Verb", emoji: "🎯", meaning: "...ga kelib taqalmoq (asosiy mohiyati)", example: "Success often boils down to daily consistency." },
+    { term: "break down", tag: "Phrasal Verb", emoji: "🔧", meaning: "buzilmoq, tahlil qilib bo‘lmoq", example: "Break down large topics into smaller parts." },
+    { term: "break into", tag: "Phrasal Verb", emoji: "🚪", meaning: "majburan kirmoq, to‘satdan boshlamoq", example: "The group broke into applause at the end." },
+    { term: "break out", tag: "Phrasal Verb", emoji: "🔥", meaning: "to‘satdan boshlanmoq", example: "A lively discussion broke out in class." },
+    { term: "bring about", tag: "Phrasal Verb", emoji: "🌱", meaning: "yuzaga keltirmoq / keltirib chiqarmoq", example: "New habits can bring about real change." },
+    { term: "bring up", tag: "Phrasal Verb", emoji: "💬", meaning: "tarbiyalamoq, mavzuni ko‘tarmoq", example: "She brought up a helpful question during review." },
+    { term: "brush up on", tag: "Phrasal Verb", emoji: "📘", meaning: "bilimni yangilamoq, takrorlamoq", example: "Brush up on key rules before the exam." },
+    { term: "build up", tag: "Phrasal Verb", emoji: "📈", meaning: "to‘plamoq, kuchaytirmoq", example: "Build up your vocabulary step by step." },
+    { term: "call off", tag: "Phrasal Verb", emoji: "❌", meaning: "bekor qilmoq", example: "The meeting was called off due to rain." },
+    { term: "carry out", tag: "Phrasal Verb", emoji: "⚙️", meaning: "amalga oshirmoq, bajarmoq", example: "Carry out the plan carefully every day." },
+    { term: "catch up with", tag: "Phrasal Verb", emoji: "🏃", meaning: "tenglashib olmoq, yetib olmoq", example: "Weekend review helps you catch up with missed lessons." },
+    { term: "check out", tag: "Phrasal Verb", emoji: "🔎", meaning: "tekshirib ko‘rmoq, hisob-kitob qilib chiqmoq", example: "Check out these practice examples before moving on." },
+    { term: "clamp down on", tag: "Phrasal Verb", emoji: "🛡️", meaning: "qattiq choralar ko‘rmoq, cheklamoq", example: "Rules clamped down on distractions during study." },
+    { term: "come across", tag: "Phrasal Verb", emoji: "💎", meaning: "tasodifan duch kelmoq", example: "I came across a great idiom while reading." },
+    { term: "come up with", tag: "Phrasal Verb", emoji: "💡", meaning: "g‘oya/yechim o‘ylab topmoq", example: "Can you come up with a clear example?" },
+    { term: "cope with", tag: "Phrasal Verb", emoji: "💪", meaning: "uddalamoq, dosh bermoq", example: "Good sleep helps cope with heavy workloads." },
+    { term: "count on", tag: "Phrasal Verb", emoji: "🤝", meaning: "...ga tayanmoq, ishonmoq", example: "You can count on your notes when revising." },
+    { term: "cut back on", tag: "Phrasal Verb", emoji: "✂️", meaning: "qisqartirmoq, kamaytirmoq", example: "Cut back on scrolling before bed." },
+    { term: "cut down on", tag: "Phrasal Verb", emoji: "📉", meaning: "kamaytirmoq (iste’mol, xarajat)", example: "Cut down on wasted time during breaks." },
+    { term: "cut off", tag: "Phrasal Verb", emoji: "⛔", meaning: "uzib qo‘ymoq, ajratib qo‘ymoq", example: "Do not cut off your explanation too soon." },
+    { term: "deal with", tag: "Phrasal Verb", emoji: "🧩", meaning: "shug‘ullanmoq, hal qilmoq", example: "Learn how to deal with unfamiliar words calmly." },
+    { term: "die down", tag: "Phrasal Verb", emoji: "🕯️", meaning: "pasaymoq, so‘nmoq", example: "The noise finally died down in the evening." },
+    { term: "do away with", tag: "Phrasal Verb", emoji: "🗑️", meaning: "bekor qilmoq, bartaraf etmoq", example: "They did away with outdated steps." },
+    { term: "draw on", tag: "Phrasal Verb", emoji: "📚", meaning: "...dan foydalanmoq (tajriba, bilim)", example: "Draw on past mistakes to do better next time." },
+    { term: "drop out", tag: "Phrasal Verb", emoji: "🚪", meaning: "o‘qishni/ishni tashlab ketmoq", example: "Steady support helps learners not drop out." },
+    { term: "dwell on", tag: "Phrasal Verb", emoji: "💭", meaning: "uzoq o‘ylab yurmoq, qayta-qayta eslamoq", example: "Do not dwell on a single hard question." },
+    { term: "ease off", tag: "Phrasal Verb", emoji: "🌤️", meaning: "kamaymoq, bo‘shashmoq", example: "Pressure eases off once you finish early." },
+    { term: "embark on", tag: "Phrasal Verb", emoji: "🚀", meaning: "yangi ishni/safarni boshlamoq", example: "We embarked on a new vocabulary goal today." },
+    { term: "end up", tag: "Phrasal Verb", emoji: "🏁", meaning: "oxir-oqibat biror holatda bo‘lib qolmoq", example: "If you plan ahead, you end up calmer." },
+    { term: "fall apart", tag: "Phrasal Verb", emoji: "🧱", meaning: "parchalanmoq, ishdan chiqmoq", example: "A vague plan falls apart under pressure." },
+    { term: "fall behind", tag: "Phrasal Verb", emoji: "🐢", meaning: "ortda qolmoq", example: "Short daily review keeps you from falling behind." },
+    { term: "fall through", tag: "Phrasal Verb", emoji: "❌", meaning: "amalga oshmay qolmoq (reja)", example: "Our first plan fell through, so we adapted." },
+    { term: "figure out", tag: "Phrasal Verb", emoji: "🔍", meaning: "tushunib olmoq, yechimini topmoq", example: "It took two minutes to figure out the rule." },
+    { term: "fill out", tag: "Phrasal Verb", emoji: "✍️", meaning: "to‘ldirmoq (blank, ariza)", example: "Fill out the form with accurate details." },
+    { term: "follow through", tag: "Phrasal Verb", emoji: "✅", meaning: "oxirigacha yetkazmoq", example: "Always follow through on your study schedule." },
+    { term: "get across", tag: "Phrasal Verb", emoji: "💬", meaning: "tushuntira olmoq, yetkaza olmoq", example: "Use simple examples to get your idea across." },
+    { term: "get along with", tag: "Phrasal Verb", emoji: "🤝", meaning: "chiqishib ketmoq, kelishmoq", example: "Good teamwork helps everyone get along with each other." },
+    { term: "get around", tag: "Phrasal Verb", emoji: "🧭", meaning: "aylanib o‘tmoq, ko‘p harakatlanmoq", example: "News gets around fast among classmates." },
+    { term: "get over", tag: "Phrasal Verb", emoji: "🌈", meaning: "yengib o‘tmoq, tuzalib ketmoq", example: "You can get over nerves with mock practice." },
+    { term: "give rise to", tag: "Phrasal Verb", emoji: "🌱", meaning: "keltirib chiqarmoq / paydo qilmoq", example: "Curiosity gives rise to deeper questions." },
+    { term: "look into", tag: "Phrasal Verb", emoji: "🔎", meaning: "o‘rganib chiqmoq, tekshirmoq", example: "We will look into that rule in detail." },
+    { term: "put off", tag: "Phrasal Verb", emoji: "⏳", meaning: "keyinga qoldirmoq", example: "Do not put off reviewing difficult words." },
+    { term: "set up", tag: "Phrasal Verb", emoji: "🛠️", meaning: "tashkil etmoq, o‘rnatmoq", example: "Set up a quiet spot for daily study." },
+    { term: "take over", tag: "Phrasal Verb", emoji: "🎛️", meaning: "o‘z zimmasiga olmoq, boshqaruvni olmoq", example: "She took over organizing the group notes." },
+
+    /* 3-To'plam: Phrasal Verbs */
+    { term: "get through", tag: "Phrasal Verb", emoji: "🏁", meaning: "yakunlamoq, bog‘lana olmoq, yengib o‘tmoq", example: "Short daily sessions help you get through tough chapters." },
+    { term: "give in", tag: "Phrasal Verb", emoji: "🤝", meaning: "yon bosmoq, taslim bo‘lmoq", example: "They gave in after reviewing the new data." },
+    { term: "give up", tag: "Phrasal Verb", emoji: "💪", meaning: "voz kechmoq, tashlamoq", example: "Never give up on a hard topic after one try." },
+    { term: "go ahead", tag: "Phrasal Verb", emoji: "🟢", meaning: "boshlamoq, davom ettirmoq", example: "Everything is ready—please go ahead with the quiz." },
+    { term: "go along with", tag: "Phrasal Verb", emoji: "👍", meaning: "...ga qo‘shilmoq, rozilik bildirmoq", example: "I go along with that suggestion for the schedule." },
+    { term: "go by", tag: "Phrasal Verb", emoji: "⏳", meaning: "o‘tmoq (vaqt), asoslanmoq (ism/qoida)", example: "Time goes by quickly when you stay focused." },
+    { term: "go down", tag: "Phrasal Verb", emoji: "📉", meaning: "pasaymoq, tushmoq", example: "Error rates go down as you review patterns." },
+    { term: "go into", tag: "Phrasal Verb", emoji: "🔎", meaning: "batafsil kirishmoq, o‘rganmoq", example: "Let us go into the examples step by step." },
+    { term: "go off", tag: "Phrasal Verb", emoji: "🔔", meaning: "portlamoq, jiringlamoq, yomonlashmoq (ovqat)", example: "My study alarm went off at seven sharp." },
+    { term: "go on", tag: "Phrasal Verb", emoji: "▶️", meaning: "davom etmoq", example: "Keep practicing—steady effort goes on paying off." },
+    { term: "go over", tag: "Phrasal Verb", emoji: "📖", meaning: "ko‘rib chiqmoq, tekshirmoq", example: "Go over your answers before submitting the sheet." },
+    { term: "go through", tag: "Phrasal Verb", emoji: "🧭", meaning: "boshdan kechirmoq, ko‘rib chiqmoq", example: "We went through every item on the checklist." },
+    { term: "go up", tag: "Phrasal Verb", emoji: "📈", meaning: "ko‘tarilmoq, oshmoq", example: "Accuracy goes up when you slow down and check." },
+    { term: "go without", tag: "Phrasal Verb", emoji: "🌱", meaning: "...siz o‘tmoq, mahrum bo‘lmoq", example: "You do not have to go without clear examples." },
+    { term: "grow apart", tag: "Phrasal Verb", emoji: "↔️", meaning: "bir-biridan uzoqlashmoq", example: "Old classmates sometimes grow apart after moving away." },
+    { term: "grow into", tag: "Phrasal Verb", emoji: "🌟", meaning: "o‘sib ...ga mos kelmoq / aylanmoq", example: "She grew into a confident leader over the term." },
+    { term: "grow out of", tag: "Phrasal Verb", emoji: "🔄", meaning: "o‘sib chiqib ...ni tashlamoq (odat/kiyim)", example: "With practice, beginners grow out of hesitant speaking." },
+    { term: "hand in", tag: "Phrasal Verb", emoji: "📥", meaning: "topshirmoq (vazifa, hujjat)", example: "Hand in the completed worksheet on time." },
+    { term: "hand out", tag: "Phrasal Verb", emoji: "📄", meaning: "tarqatmoq", example: "The organizer handed out practice sheets before class." },
+    { term: "hand over", tag: "Phrasal Verb", emoji: "🤝", meaning: "topshirmoq, berib yubormoq", example: "They handed over the final notes to the team." },
+    { term: "hang on", tag: "Phrasal Verb", emoji: "✋", meaning: "kutib turmoq, mahkam ushlamoq", example: "Hang on for a moment while I check that word." },
+    { term: "hang out", tag: "Phrasal Verb", emoji: "☕", meaning: "vaqt o‘tkazmoq, yurmoq", example: "Friends like to hang out after school activities." },
+    { term: "head for", tag: "Phrasal Verb", emoji: "🧭", meaning: "...tomonga yo‘l olmoq", example: "After the lesson, we headed for the library." },
+    { term: "hold back", tag: "Phrasal Verb", emoji: "🛑", meaning: "tiyib turmoq, to‘xtatib turmoq", example: "Do not hold back from asking helpful questions." },
+    { term: "hold off", tag: "Phrasal Verb", emoji: "⏸️", meaning: "kechiktirmoq, kutib turmoq", example: "Let us hold off on deciding until everyone votes." },
+    { term: "hold on", tag: "Phrasal Verb", emoji: "⏳", meaning: "kutib turmoq", example: "Hold on—let me read that sentence again." },
+    { term: "hold out", tag: "Phrasal Verb", emoji: "💪", meaning: "bardosh bermoq, cho‘zmoq", example: "Good preparation helps you hold out through long tests." },
+    { term: "hold up", tag: "Phrasal Verb", emoji: "🚦", meaning: "ushlab qolmoq, kechiktirmoq", example: "Traffic held us up for ten minutes this morning." },
+    { term: "iron out", tag: "Phrasal Verb", emoji: "🛠️", meaning: "kelishmovchilik/kamchiliklarni bartaraf etmoq", example: "We ironed out the small details before launching." },
+    { term: "join in", tag: "Phrasal Verb", emoji: "🙌", meaning: "qo‘shilmoq (faoliyatga)", example: "Everyone is welcome to join in the vocabulary game." },
+    { term: "keep at", tag: "Phrasal Verb", emoji: "🔁", meaning: "qat’iyat bilan davom ettirmoq", example: "Keep at your daily routine even on slow days." },
+    { term: "keep away", tag: "Phrasal Verb", emoji: "🛡️", meaning: "yaqinlashmaslik, uzoq tutmoq", example: "Keep distractions away during focused study blocks." },
+    { term: "keep down", tag: "Phrasal Verb", emoji: "📉", meaning: "past darajada ushlab turmoq", example: "Clear planning keeps stress down before exams." },
+    { term: "keep off", tag: "Phrasal Verb", emoji: "🚫", meaning: "tegmaslik, yaqinlashmaslik", example: "Please keep off wet paint near the noticeboard." },
+    { term: "keep on", tag: "Phrasal Verb", emoji: "⚡", meaning: "davom ettirmoq", example: "Keep on practicing until the rule feels natural." },
+    { term: "keep out", tag: "Phrasal Verb", emoji: "🔒", meaning: "kiritmaslik, tashqarida tutmoq", example: "Focus on core topics and keep out unrelated noise." },
+    { term: "keep up", tag: "Phrasal Verb", emoji: "🏃", meaning: "bir maromda davom ettirmoq, tenglashmoq", example: "Keep up the great momentum you built this week." },
+    { term: "keep up with", tag: "Phrasal Verb", emoji: "📰", meaning: "yangiliklar/odamlardan ortda qolmaslik", example: "Short weekly reviews help you keep up with lessons." },
+    { term: "kick off", tag: "Phrasal Verb", emoji: "🚀", meaning: "boshlab yubormoq (tadbir, uchrashuv)", example: "We kicked off the study challenge on Monday." },
+    { term: "knock down", tag: "Phrasal Verb", emoji: "📉", meaning: "yiqitmoq, buzmoq, narxni tushirmoq", example: "Strong evidence can knock down a weak assumption." },
+    { term: "knock out", tag: "Phrasal Verb", emoji: "⚡", meaning: "hushidan ketkazmoq, chiqarib tashlamoq", example: "Exhaustion can knock you out early in the evening." },
+    { term: "lay off", tag: "Phrasal Verb", emoji: "⏸️", meaning: "ishdan bo‘shatmoq (vaqtincha/qisqartirish sababli)", example: "The company had to lay off staff during slow months." },
+    { term: "lead to", tag: "Phrasal Verb", emoji: "➡️", meaning: "...ga olib kelmoq", example: "Consistent revision leads to stronger recall." },
+    { term: "leave behind", tag: "Phrasal Verb", emoji: "🎒", meaning: "ortda qoldirmoq", example: "Do not leave behind tricky words without examples." },
+    { term: "leave out", tag: "Phrasal Verb", emoji: "✂️", meaning: "tushirib qoldirmoq, kiritmaslik", example: "Make sure you do not leave out key details." },
+    { term: "let down", tag: "Phrasal Verb", emoji: "😔", meaning: "umidini puchga chiqarmoq, xafa qilmoq", example: "Reliable teammates never let the group down." },
+    { term: "let in", tag: "Phrasal Verb", emoji: "🚪", meaning: "ichkariga kiritmoq", example: "Open the window to let in fresh air." },
+    { term: "let off", tag: "Phrasal Verb", emoji: "🕊️", meaning: "kechirmoq, jazolamasdan qo‘yib yubormoq", example: "The teacher let him off with a warning that once." },
+    { term: "let out", tag: "Phrasal Verb", emoji: "💨", meaning: "chiqarib yubormoq, ovoz chiqarmoq", example: "She let out a sigh of relief after finishing." },
+    { term: "line up", tag: "Phrasal Verb", emoji: "📋", meaning: "safga tizmoq, rejalashtirib qo‘ymoq", example: "We lined up five practice sets for the weekend." },
+
+    /* 4-To'plam: Phrasal Verbs */
+    { term: "live up to", tag: "Phrasal Verb", emoji: "🏆", meaning: "kutilgan darajaga mos kelmoq, umidni oqlamoq", example: "The updated guide lived up to everyone’s expectations." },
+    { term: "log in / log out", tag: "Phrasal Verb", emoji: "🔐", meaning: "tizimga kirmoq / tizimdan chiqmoq", example: "Remember to log out if you use a shared computer." },
+    { term: "look after", tag: "Phrasal Verb", emoji: "💛", meaning: "g‘amxo‘rlik qilmoq, qarab turmoq", example: "Look after your health and sleep during exam season." },
+    { term: "look ahead", tag: "Phrasal Verb", emoji: "🔭", meaning: "kelajakka qaramoq, oldindan rejalashtirmoq", example: "Look ahead to next month’s topics and plan early." },
+    { term: "look back on", tag: "Phrasal Verb", emoji: "📖", meaning: "o‘tmishni eslab ko‘rmoq", example: "Looking back on earlier notes shows how far you came." },
+    { term: "look down on", tag: "Phrasal Verb", emoji: "🙄", meaning: "past nazar bilan qaramoq, mensimaslik", example: "Never look down on someone who is still learning." },
+    { term: "look forward to", tag: "Phrasal Verb", emoji: "🌟", meaning: "intiqlik bilan kutmoq", example: "I look forward to sharing our new vocabulary list." },
+    { term: "look out", tag: "Phrasal Verb", emoji: "👀", meaning: "ehtiyot bo‘lmoq, qarab turmoq", example: "Look out for negative words like 'not' or 'except'." },
+    { term: "look over", tag: "Phrasal Verb", emoji: "🔎", meaning: "ko‘zdan kechirmoq", example: "Look over your draft once more before sending." },
+    { term: "look up", tag: "Phrasal Verb", emoji: "📘", meaning: "ma’lumot/so‘z qidirmoq, yaxshilanmoq", example: "Look up unfamiliar words and write a sentence with them." },
+    { term: "look up to", tag: "Phrasal Verb", emoji: "🏅", meaning: "hurmat qilmoq, o‘rnak olmoq", example: "Many students look up to disciplined mentors." },
+    { term: "make for", tag: "Phrasal Verb", emoji: "🧭", meaning: "...tomonga yo‘nalmoq, yordam bermoq", example: "Clear structure makes for easier reading." },
+    { term: "make out", tag: "Phrasal Verb", emoji: "🔍", meaning: "farqlab olmoq, tushunib olmoq, da’vo qilmoq", example: "Can you make out the handwriting on that note?" },
+    { term: "make up", tag: "Phrasal Verb", emoji: "🧩", meaning: "o‘ylab topmoq, yarashmoq, tashkil etmoq", example: "Five short blocks make up her daily study routine." },
+    { term: "make up for", tag: "Phrasal Verb", emoji: "⚖️", meaning: "o‘rnini qoplamoq, kompensatsiya qilmoq", example: "Focused weekend practice can make up for a busy day." },
+    { term: "mess up", tag: "Phrasal Verb", emoji: "😅", meaning: "barbod qilmoq, chalkashtirib yubormoq", example: "Rushing through directions can mess up an easy question." },
+    { term: "miss out on", tag: "Phrasal Verb", emoji: "⏳", meaning: "imkoniyat/tajribani boy bermoq", example: "Join the review session so you do not miss out on tips." },
+    { term: "move on", tag: "Phrasal Verb", emoji: "➡️", meaning: "oldinga siljimoq, keyingi bosqichga o‘tmoq", example: "Once you master a topic, move on to the next." },
+    { term: "narrow down", tag: "Phrasal Verb", emoji: "🎯", meaning: "qisqartirib toraytirmoq (tanlov, ro‘yxat)", example: "Narrow down the options by eliminating wrong choices." },
+    { term: "opt out", tag: "Phrasal Verb", emoji: "🚪", meaning: "ishtirok etmaslikka qaror qilmoq, chiqib ketmoq", example: "Participants could opt out of optional bonus rounds." },
+    { term: "pass away", tag: "Phrasal Verb", emoji: "🕊️", meaning: "vafot etmoq", example: "The author passed away many years ago." },
+    { term: "pass on", tag: "Phrasal Verb", emoji: "📤", meaning: "o‘tkazmoq, yetkazmoq (ma’lumot, kasallik, meros)", example: "Please pass on the updated schedule to the group." },
+    { term: "pass out", tag: "Phrasal Verb", emoji: "📄", meaning: "hushidan ketmoq, tarqatmoq", example: "The volunteer passed out study cards at the entrance." },
+    { term: "pay back", tag: "Phrasal Verb", emoji: "💳", meaning: "qarzini qaytarmoq, o‘ch olmoq", example: "She paid back the loan ahead of schedule." },
+    { term: "pay off", tag: "Phrasal Verb", emoji: "🏆", meaning: "to‘liq to‘lab bitirmoq, o‘zini oqlamoq (mehnat)", example: "Consistent daily study always pays off in the end." },
+    { term: "pick on", tag: "Phrasal Verb", emoji: "🛑", meaning: "doimiy ravishda qiynamoq/tanqid qilmoq", example: "Kind classmates never pick on anyone for mistakes." },
+    { term: "pick out", tag: "Phrasal Verb", emoji: "✨", meaning: "tanlab olmoq, ajratib ko‘rsatmoq", example: "Pick out ten key words from today’s article." },
+    { term: "pick up", tag: "Phrasal Verb", emoji: "📈", meaning: "o‘rganib olmoq, ko‘tarmoq, olib ketmoq", example: "You pick up vocabulary faster when you read aloud." },
+    { term: "point out", tag: "Phrasal Verb", emoji: "👉", meaning: "ko‘rsatib o‘tmoq, ta’kidlamoq", example: "The teacher pointed out a subtle grammar rule." },
+    { term: "pull off", tag: "Phrasal Verb", emoji: "🎯", meaning: "muvaffaqiyatli amalga oshirmoq (qiyin ishni)", example: "With good teamwork, they pulled off a great event." },
+    { term: "pull through", tag: "Phrasal Verb", emoji: "🌈", meaning: "qiyinchilik/kasallikdan omon chiqmoq", example: "Steady effort helped them pull through a tough week." },
+    { term: "put across", tag: "Phrasal Verb", emoji: "💬", meaning: "fikrni aniq yetkaza olmoq", example: "Clear structure helps put your argument across." },
+    { term: "put aside", tag: "Phrasal Verb", emoji: "🗂️", meaning: "chetga olib qo‘ymoq, vaqt/pul ajratmoq", example: "Put aside thirty minutes every evening for review." },
+    { term: "put away", tag: "Phrasal Verb", emoji: "📦", meaning: "joyiga qo‘ymoq, yig‘ishtirmoq", example: "Put away your notes and test your memory." },
+    { term: "put down", tag: "Phrasal Verb", emoji: "✍️", meaning: "yozib qo‘ymoq, kamsitmoq, bostirmoq", example: "Put down your thoughts before they fade." },
+    { term: "put forward", tag: "Phrasal Verb", emoji: "💡", meaning: "taklif/g‘oya ilgari surmoq", example: "She put forward a practical plan for revision." },
+    { term: "put on", tag: "Phrasal Verb", emoji: "🎧", meaning: "kiymoq, yoqmoq, namoyish qilmoq", example: "Put on headphones and listen carefully to the audio." },
+    { term: "put out", tag: "Phrasal Verb", emoji: "📢", meaning: "o‘chirmoq (olov/chiroq), chop etmoq, noqulay qilmoq", example: "The team put out a new set of practice questions." },
+    { term: "put together", tag: "Phrasal Verb", emoji: "🧩", meaning: "yig‘ib tuzmoq, birlashtirmoq", example: "We put together a summary table for the exam." },
+    { term: "put up with", tag: "Phrasal Verb", emoji: "🛡️", meaning: "chidamoq, bardosh bermoq", example: "Nobody wants to put up with constant noise while studying." },
+    { term: "reel off", tag: "Phrasal Verb", emoji: "⚡", meaning: "tez va ravon aytib bermoq (ro‘yxat, fakt)", example: "She reeled off the irregular verbs without hesitation." },
+    { term: "rely on", tag: "Phrasal Verb", emoji: "🤝", meaning: "...ga ishonmoq, tayanmoq", example: "Rely on proven study methods rather than shortcuts." },
+    { term: "rule out", tag: "Phrasal Verb", emoji: "❌", meaning: "istisno qilmoq, ehtimoldan chiqarib tashlamoq", example: "Rule out clearly incorrect choices in multiple-choice tests." },
+    { term: "run across", tag: "Phrasal Verb", emoji: "🔍", meaning: "tasodifan uchratmoq", example: "I ran across a useful collocation in a reading passage." },
+    { term: "run down", tag: "Phrasal Verb", emoji: "🔋", meaning: "tanqid qilib kamsitmoq, quvvati tugamoq, urib ketmoq", example: "Do not let your battery run down before a study session." },
+    { term: "run into", tag: "Phrasal Verb", emoji: "⚠️", meaning: "tasodifan duch kelmoq, muammoga uchramoq", example: "We ran into a tricky question in the final section." },
+    { term: "run out of", tag: "Phrasal Verb", emoji: "⏳", meaning: "tugab qolmoq (zaxira, vaqt)", example: "Manage your pace so you do not run out of time." },
+    { term: "run over", tag: "Phrasal Verb", emoji: "📖", meaning: "qisqacha ko‘rib chiqmoq, toshib ketmoq, bosib ketmoq", example: "Let us run over the main points one more time." }
+  ];
+
+  const RAW_IRREGULARS = [
+    { v1: "arise", v2: "arose", v3: "arisen", meaning: "paydo bo‘lmoq, vujudga kelmoq" },
+    { v1: "awake", v2: "awoke", v3: "awoken", meaning: "uyg‘onmoq, uyg‘otmoq" },
+    { v1: "bear", v2: "bore", v3: "borne", meaning: "ko‘tarmoq, chidamoq" },
+    { v1: "beat", v2: "beat", v3: "beaten", meaning: "urmoq, yengmoq" },
+    { v1: "become", v2: "became", v3: "become", meaning: "bo‘lmoq, aylanmoq" },
+    { v1: "begin", v2: "began", v3: "begun", meaning: "boshlamoq" },
+    { v1: "bend", v2: "bent", v3: "bent", meaning: "egmoq, bukilmoq" },
+    { v1: "bet", v2: "bet", v3: "bet", meaning: "garov o‘ynamoq" },
+    { v1: "bind", v2: "bound", v3: "bound", meaning: "bog‘lamoq" },
+    { v1: "bite", v2: "bit", v3: "bitten", meaning: "tishlamoq" },
+    { v1: "bleed", v2: "bled", v3: "bled", meaning: "qon oqmoq" },
+    { v1: "blow", v2: "blew", v3: "blown", meaning: "esmoq, puflamoq" },
+    { v1: "break", v2: "broke", v3: "broken", meaning: "sindirmoq, buzmoq" },
+    { v1: "breed", v2: "bred", v3: "bred", meaning: "ko‘paytirmoq, tarbiyalamoq" },
+    { v1: "bring", v2: "brought", v3: "brought", meaning: "olib kelmoq" },
+    { v1: "broadcast", v2: "broadcast", v3: "broadcast", meaning: "efirga uzatmoq" },
+    { v1: "build", v2: "built", v3: "built", meaning: "qurmoq" },
+    { v1: "burn", v2: "burnt / burned", v3: "burnt / burned", meaning: "yonmoq, yoqmoq" },
+    { v1: "burst", v2: "burst", v3: "burst", meaning: "yorilmoq, portlab ketmoq" },
+    { v1: "buy", v2: "bought", v3: "bought", meaning: "sotib olmoq" },
+    { v1: "cast", v2: "cast", v3: "cast", meaning: "uloqtirmoq, tashlamoq" },
+    { v1: "catch", v2: "caught", v3: "caught", meaning: "tutmoq, ushlamoq" },
+    { v1: "choose", v2: "chose", v3: "chosen", meaning: "tanlamoq" },
+    { v1: "cling", v2: "clung", v3: "clung", meaning: "yopishib olmoq, mahkam tutmoq" },
+    { v1: "come", v2: "came", v3: "come", meaning: "kelmoq" },
+    { v1: "cost", v2: "cost", v3: "cost", meaning: "turmoq (narxi)" },
+    { v1: "creep", v2: "crept", v3: "crept", meaning: "emaklamoq, sekin yaqinlashmoq" },
+    { v1: "cut", v2: "cut", v3: "cut", meaning: "kesmoq" },
+    { v1: "deal", v2: "dealt", v3: "dealt", meaning: "muomala qilmoq, ish ko‘rmoq" },
+    { v1: "dig", v2: "dug", v3: "dug", meaning: "qazimoq" },
+    { v1: "dive", v2: "dived / dove", v3: "dived", meaning: "sho‘ng‘imoq" },
+    { v1: "do", v2: "did", v3: "done", meaning: "bajarmoq, qilmoq" },
+    { v1: "draw", v2: "drew", v3: "drawn", meaning: "chizmoq, tortmoq, jalb qilmoq" },
+    { v1: "dream", v2: "dreamt / dreamed", v3: "dreamt / dreamed", meaning: "tush ko‘rmoq, orzu qilmoq" },
+    { v1: "drink", v2: "drank", v3: "drunk", meaning: "ichmoq" },
+    { v1: "drive", v2: "drove", v3: "driven", meaning: "haydamoq, harakatlantirmoq" },
+    { v1: "eat", v2: "ate", v3: "eaten", meaning: "yemoq" },
+    { v1: "fall", v2: "fell", v3: "fallen", meaning: "tushmoq, yiqilmoq, pasaymoq" },
+    { v1: "feed", v2: "fed", v3: "fed", meaning: "boqmoq, ovqatlantirmoq" },
+    { v1: "feel", v2: "felt", v3: "felt", meaning: "his qilmoq" },
+    { v1: "fight", v2: "fought", v3: "fought", meaning: "kurashmoq" },
+    { v1: "find", v2: "found", v3: "found", meaning: "topmoq" },
+    { v1: "flee", v2: "fled", v3: "fled", meaning: "qochib ketmoq" },
+    { v1: "fling", v2: "flung", v3: "flung", meaning: "otmoq, uloqtirmoq" },
+    { v1: "fly", v2: "flew", v3: "flown", meaning: "uchmoq" },
+    { v1: "forbid", v2: "forbade", v3: "forbidden", meaning: "taqiqlamoq" },
+    { v1: "forecast", v2: "forecast", v3: "forecast", meaning: "bashorat qilmoq" },
+    { v1: "forget", v2: "forgot", v3: "forgotten", meaning: "unutmoq" },
+    { v1: "forgive", v2: "forgave", v3: "forgiven", meaning: "kechirmoq" },
+    { v1: "freeze", v2: "froze", v3: "frozen", meaning: "muzlamoq" },
+    { v1: "grow", v2: "grew", v3: "grown", meaning: "o‘smoq, ko‘paymoq" },
+    { v1: "hold", v2: "held", v3: "held", meaning: "ushlamoq, o‘tkazmoq (tadbir)" },
+    { v1: "lead", v2: "led", v3: "led", meaning: "boshlamoq, olib kelmoq" },
+    { v1: "rise", v2: "rose", v3: "risen", meaning: "ko‘tarilmoq, ortmoq" },
+    { v1: "shrink", v2: "shrank", v3: "shrunk", meaning: "qisqarmoq, kichraymoq" },
+    { v1: "spread", v2: "spread", v3: "spread", meaning: "tarqalmoq, yoyilmoq" },
+    { v1: "undertake", v2: "undertook", v3: "undertaken", meaning: "o‘z zimmasiga olmoq, boshlamoq" },
+
+    /* 3-To'plam: Irregular Verbs */
+    { v1: "get", v2: "got", v3: "got / gotten", meaning: "olmoq, yetishmoq, bo‘lmoq" },
+    { v1: "give", v2: "gave", v3: "given", meaning: "bermoq" },
+    { v1: "go", v2: "went", v3: "gone", meaning: "bormoq, ketmoq" },
+    { v1: "grind", v2: "ground", v3: "ground", meaning: "maydalamoq, g‘ijirlatmoq" },
+    { v1: "hang", v2: "hung", v3: "hung", meaning: "osmoq, ilib qo‘ymoq" },
+    { v1: "have", v2: "had", v3: "had", meaning: "ega bo‘lmoq" },
+    { v1: "hear", v2: "heard", v3: "heard", meaning: "eshitmoq" },
+    { v1: "hide", v2: "hid", v3: "hidden", meaning: "yashirmoq, yashirinmoq" },
+    { v1: "hit", v2: "hit", v3: "hit", meaning: "urmoq, yetib bormoq" },
+    { v1: "hurt", v2: "hurt", v3: "hurt", meaning: "og‘ritmoq, zarar yetkazmoq" },
+    { v1: "keep", v2: "kept", v3: "kept", meaning: "saqlamoq, davom ettirmoq" },
+    { v1: "kneel", v2: "knelt / kneeled", v3: "knelt / kneeled", meaning: "tiz cho‘kmoq" },
+    { v1: "know", v2: "knew", v3: "known", meaning: "bilmoq, tanimoq" },
+    { v1: "lay", v2: "laid", v3: "laid", meaning: "qo‘ymoq, yotqizmoq" },
+    { v1: "lean", v2: "leant / leaned", v3: "leant / leaned", meaning: "suyanmoq, egilmoq" },
+    { v1: "leap", v2: "leapt / leaped", v3: "leapt / leaped", meaning: "sakramoq, keskin oshmoq" },
+    { v1: "learn", v2: "learnt / learned", v3: "learnt / learned", meaning: "o‘rganmoq" },
+    { v1: "leave", v2: "left", v3: "left", meaning: "tark etmoq, qoldirmoq" },
+    { v1: "lend", v2: "lent", v3: "lent", meaning: "qarz bermoq" },
+    { v1: "let", v2: "let", v3: "let", meaning: "ruxsat bermoq, qo‘ymoq" },
+    { v1: "lie", v2: "lay", v3: "lain", meaning: "yotmoq, joylashgan bo‘lmoq" },
+    { v1: "light", v2: "lit / lighted", v3: "lit / lighted", meaning: "yoqmoq, yoritmoq" },
+    { v1: "lose", v2: "lost", v3: "lost", meaning: "yo‘qotmoq, yutqazmoq" },
+    { v1: "make", v2: "made", v3: "made", meaning: "yasamoq, yaratmoq" },
+    { v1: "mean", v2: "meant", v3: "meant", meaning: "anglatmoq, niyat qilmoq" },
+    { v1: "meet", v2: "met", v3: "met", meaning: "uchrashmoq, qarshi olmoq" },
+    { v1: "mistake", v2: "mistook", v3: "mistaken", meaning: "adashtirmoq, xato qilmoq" },
+    { v1: "overcome", v2: "overcame", v3: "overcome", meaning: "yengib o‘tmoq" },
+    { v1: "overtake", v2: "overtook", v3: "overtaken", meaning: "quvib o‘tmoq, ortda qoldirmoq" },
+    { v1: "pay", v2: "paid", v3: "paid", meaning: "to‘lamoq" },
+    { v1: "prove", v2: "proved", v3: "proven / proved", meaning: "isbotlamoq" },
+    { v1: "put", v2: "put", v3: "put", meaning: "qo‘ymoq" },
+    { v1: "quit", v2: "quit / quitted", v3: "quit / quitted", meaning: "tark etmoq, tashlamoq" },
+    { v1: "read", v2: "read", v3: "read", meaning: "o‘qimoq" },
+    { v1: "ride", v2: "rode", v3: "ridden", meaning: "minmoq, haydamoq" },
+    { v1: "ring", v2: "rang", v3: "rung", meaning: "jiringlamoq, qo‘ng‘iroq qilmoq" },
+    { v1: "run", v2: "ran", v3: "run", meaning: "yugurmoq, boshqarmoq" },
+    { v1: "say", v2: "said", v3: "said", meaning: "aytmoq" },
+    { v1: "see", v2: "saw", v3: "seen", meaning: "ko‘rmoq" },
+    { v1: "seek", v2: "sought", v3: "sought", meaning: "izlamoq, intilmoq" },
+    { v1: "sell", v2: "sold", v3: "sold", meaning: "sotmoq" },
+    { v1: "send", v2: "sent", v3: "sent", meaning: "yubormoq" },
+    { v1: "set", v2: "set", v3: "set", meaning: "o‘rnatmoq, belgilamoq" },
+    { v1: "sew", v2: "sewed", v3: "sewn / sewed", meaning: "tikmoq" },
+    { v1: "shake", v2: "shook", v3: "shaken", meaning: "silkitmoq, titramoq" },
+    { v1: "shine", v2: "shone", v3: "shone", meaning: "porlamoq, nur sochmoq" },
+
+    /* 4-To'plam: Irregular Verbs */
+    { v1: "shoot", v2: "shot", v3: "shot", meaning: "otmoq, suratga olmoq" },
+    { v1: "show", v2: "showed", v3: "shown / showed", meaning: "ko‘rsatmoq" },
+    { v1: "shut", v2: "shut", v3: "shut", meaning: "yopmoq" },
+    { v1: "sing", v2: "sang", v3: "sung", meaning: "kuylamoq" },
+    { v1: "sink", v2: "sank", v3: "sunk", meaning: "cho‘kmoq, pasaymoq" },
+    { v1: "sit", v2: "sat", v3: "sat", meaning: "o‘tirmoq" },
+    { v1: "sleep", v2: "slept", v3: "slept", meaning: "uxlamoq" },
+    { v1: "slide", v2: "slid", v3: "slid", meaning: "sirpanmoq, surilmoq" },
+    { v1: "sling", v2: "slung", v3: "slung", meaning: "osib/uloqtirib tashlamoq" },
+    { v1: "slink", v2: "slunk", v3: "slunk", meaning: "sekin/aybdorona sirg‘alib o‘tmoq" },
+    { v1: "slit", v2: "slit", v3: "slit", meaning: "tilmoq, kesib ochmoq" },
+    { v1: "smell", v2: "smelt / smelled", v3: "smelt / smelled", meaning: "hidlamoq, hidga ega bo‘lmoq" },
+    { v1: "smite", v2: "smote", v3: "smitten", meaning: "kuchli zarba bermoq, maftun etmoq" },
+    { v1: "sow", v2: "sowed", v3: "sown / sowed", meaning: "urug‘ sepmoq" },
+    { v1: "speak", v2: "spoke", v3: "spoken", meaning: "gapirmoq" },
+    { v1: "speed", v2: "sped / speeded", v3: "sped / speeded", meaning: "tezlatmoq, shoshilmoq" },
+    { v1: "spell", v2: "spelt / spelled", v3: "spelt / spelled", meaning: "harflab aytmoq, yozmoq" },
+    { v1: "spend", v2: "spent", v3: "spent", meaning: "sarflamoq, o‘tkazmoq (vaqt/pul)" },
+    { v1: "spill", v2: "spilt / spilled", v3: "spilt / spilled", meaning: "to‘kmoq, to‘kilib ketmoq" },
+    { v1: "spin", v2: "spun", v3: "spun", meaning: "aylantirmoq, yigirmoq" },
+    { v1: "spit", v2: "spat / spit", v3: "spat / spit", meaning: "tupurmoq" },
+    { v1: "split", v2: "split", v3: "split", meaning: "bo‘lmoq, yorilmoq" },
+    { v1: "spoil", v2: "spoilt / spoiled", v3: "spoilt / spoiled", meaning: "buzmoq, erkalatib yubormoq" },
+    { v1: "spring", v2: "sprang", v3: "sprung", meaning: "sakramoq, paydo bo‘lmoq" },
+    { v1: "stand", v2: "stood", v3: "stood", meaning: "turmoq, chidamoq" },
+    { v1: "steal", v2: "stole", v3: "stolen", meaning: "o‘g‘irlamoq" },
+    { v1: "stick", v2: "stuck", v3: "stuck", meaning: "yopishtirmoq, tiqilib qolmoq" },
+    { v1: "sting", v2: "stung", v3: "stung", meaning: "chaqmoq, achishtirmoq" },
+    { v1: "stink", v2: "stank / stunk", v3: "stunk", meaning: "sassiq hid chiqarmoq" },
+    { v1: "stride", v2: "strode", v3: "stridden", meaning: "katta qadam tashlab yurmoq" },
+    { v1: "strike", v2: "struck", v3: "struck", meaning: "urmoq, taassurot qoldirmoq" },
+    { v1: "string", v2: "strung", v3: "strung", meaning: "ipga tizmoq, tortmoq" },
+    { v1: "strive", v2: "strove", v3: "striven", meaning: "astoydil intilmoq" },
+    { v1: "swear", v2: "swore", v3: "sworn", meaning: "qasam ichmoq, so‘kinmoq" },
+    { v1: "sweep", v2: "swept", v3: "swept", meaning: "supurmoq, tez o‘tib ketmoq" },
+    { v1: "swell", v2: "swelled", v3: "swollen / swelled", meaning: "shishmoq, ko‘paymoq" },
+    { v1: "swim", v2: "swam", v3: "swum", meaning: "suzmoq" },
+    { v1: "swing", v2: "swung", v3: "swung", meaning: "tebranmoq, silkitmoq" },
+    { v1: "take", v2: "took", v3: "taken", meaning: "olmoq" },
+    { v1: "teach", v2: "taught", v3: "taught", meaning: "o‘rgatmoq" },
+    { v1: "tear", v2: "tore", v3: "torn", meaning: "yirtmoq, ko‘z yoshi to‘kmoq" },
+    { v1: "tell", v2: "told", v3: "told", meaning: "aytmoq" },
+    { v1: "think", v2: "thought", v3: "thought", meaning: "o‘ylamoq" },
+    { v1: "throw", v2: "threw", v3: "thrown", meaning: "otmoq, uloqtirmoq" },
+    { v1: "thrust", v2: "thrust", v3: "thrust", meaning: "itarmoq, tiqmoq" },
+    { v1: "tread", v2: "trod", v3: "trodden / trod", meaning: "bosib o‘tmoq, qadam bosmoq" },
+    { v1: "understand", v2: "understood", v3: "understood", meaning: "tushunmoq" }
+  ];
+
+  function dedupeCards(list) {
+    const seen = new Set();
+    return list.filter(item => {
+      const key = item.term.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  function dedupeIrregulars(list) {
+    const seen = new Set();
+    return list.filter(item => {
+      const key = item.v1.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  const DATA = {
+    words: dedupeCards(RAW_WORDS),
+    idioms: dedupeCards(RAW_IDIOMS),
+    collocations: dedupeCards(RAW_COLLOCATIONS),
+    phrasals: dedupeCards(RAW_PHRASALS),
+    irregulars: dedupeIrregulars(RAW_IRREGULARS)
+  };
+
+  function pronounce(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Brauzeringiz ovozli talaffuzni qo‘llab-quvvatlamaydi.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function getSecretCodes() {
+    const saved = localStorage.getItem("lexihub_secret_codes");
+    if (!saved) {
+      localStorage.setItem("lexihub_secret_codes", JSON.stringify(INITIAL_SECRET_CODES));
+      return [...INITIAL_SECRET_CODES];
+    }
+    return JSON.parse(saved);
+  }
+
+  function saveSecretCodes(list) {
+    localStorage.setItem("lexihub_secret_codes", JSON.stringify(list));
+  }
+
+  function getEmailUsers() {
+    return JSON.parse(localStorage.getItem("lexihub_email_users") || "[]");
+  }
+
+  function saveEmailUsers(list) {
+    localStorage.setItem("lexihub_email_users", JSON.stringify(list));
+  }
+
+  function setSession(info) {
+    localStorage.setItem("lexihub_session", JSON.stringify(info));
+    refreshSessionUI();
+  }
+
+  function logoutSession() {
+    localStorage.removeItem("lexihub_session");
+    refreshSessionUI();
+    document.getElementById("emailAuthFeedback").className = "status-msg";
+    document.getElementById("emailAuthFeedback").textContent = "Tizimdan chiqildi.";
+  }
+
+  function refreshSessionUI() {
+    const raw = localStorage.getItem("lexihub_session");
+    const chip = document.getElementById("sessionChip");
+    const box = document.getElementById("activeUserBox");
+
+    if (!raw) {
+      chip.textContent = "Guest";
+      box.style.display = "none";
+      return;
+    }
+    const s = JSON.parse(raw);
+    chip.textContent = s.label;
+    box.style.display = "block";
+    box.innerHTML = `<strong>Faol sessiya:</strong> ${s.label} (${s.type})`;
+  }
+
+  function loginWithSecretCode() {
+    const codeVal = document.getElementById("secretCodeInput").value.trim().toUpperCase();
+    const nickVal = document.getElementById("secretNickInput").value.trim();
+    const fb = document.getElementById("secretCodeFeedback");
+
+    if (!codeVal) {
+      fb.className = "error-msg";
+      fb.textContent = "Maxfiy kodni kiriting.";
+      return;
+    }
+
+    const codes = getSecretCodes();
+    const found = codes.find(c => c.code.toUpperCase() === codeVal);
+    if (!found) {
+      fb.className = "error-msg";
+      fb.textContent = "Bu maxfiy kod topilmadi.";
+      return;
+    }
+
+    const who = nickVal || found.assignedTo || "Sinfdosh";
+    found.used = true;
+    found.usedBy = who;
+    found.usedAt = new Date().toLocaleString("uz-UZ");
+    saveSecretCodes(codes);
+
+    setSession({ type: "Sinfdosh kodi", label: `${who} • ${found.code}` });
+    fb.className = "status-msg";
+    fb.textContent = `Xush kelibsiz, ${who}! Kodingiz qayd etildi.`;
+
+    if (document.getElementById("ownerPanelArea").style.display === "block") {
+      renderOwnerPanel();
+    }
+  }
+
+  function signUpEmail() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const pass = document.getElementById("regPass").value;
+    const fb = document.getElementById("emailAuthFeedback");
+
+    if (!name || !email || !pass) {
+      fb.className = "error-msg";
+      fb.textContent = "Ism, email va parolni kiriting.";
+      return;
+    }
+
+    const users = getEmailUsers();
+    if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+      fb.className = "error-msg";
+      fb.textContent = "Bu email allaqachon ro‘yxatdan o‘tgan. Login bosing.";
+      return;
+    }
+
+    users.push({ name, email, pass });
+    saveEmailUsers(users);
+    setSession({ type: "Email akkaunt", label: `${name} (${email})` });
+
+    fb.className = "status-msg";
+    fb.textContent = "Ro‘yxatdan o‘tdingiz va tizimga kirdingiz!";
+    if (document.getElementById("ownerPanelArea").style.display === "block") {
+      renderOwnerPanel();
+    }
+  }
+
+  function loginEmail() {
+    const email = document.getElementById("regEmail").value.trim();
+    const pass = document.getElementById("regPass").value;
+    const fb = document.getElementById("emailAuthFeedback");
+
+    const user = getEmailUsers().find(
+      u => u.email.toLowerCase() === email.toLowerCase() && u.pass === pass
+    );
+    if (!user) {
+      fb.className = "error-msg";
+      fb.textContent = "Email yoki parol noto‘g‘ri.";
+      return;
+    }
+
+    setSession({ type: "Email akkaunt", label: `${user.name} (${user.email})` });
+    fb.className = "status-msg";
+    fb.textContent = `Xush kelibsiz, ${user.name}!`;
+  }
+
+  function unlockOwnerPanel() {
+    const entered = document.getElementById("adminKeyInput").value.trim();
+    if (entered !== ADMIN_KEY) {
+      alert("Admin kaliti noto‘g‘ri.");
+      return;
+    }
+    document.getElementById("ownerPanelArea").style.display = "block";
+    renderOwnerPanel();
+  }
+
+  function createSecretCode() {
+    const code = document.getElementById("newSecretCode").value.trim().toUpperCase();
+    const assignedTo = document.getElementById("newCodeOwnerHint").value.trim() || "Sinfdosh";
+    if (!code) return;
+
+    const codes = getSecretCodes();
+    if (!codes.some(c => c.code.toUpperCase() === code)) {
+      codes.push({ code, assignedTo, used: false, usedBy: "", usedAt: "" });
+      saveSecretCodes(codes);
+    }
+    document.getElementById("newSecretCode").value = "";
+    document.getElementById("newCodeOwnerHint").value = "";
+    renderOwnerPanel();
+  }
+
+  function renderOwnerPanel() {
+    const codes = getSecretCodes();
+    const codeBody = document.getElementById("secretCodesTableBody");
+    codeBody.innerHTML = codes.map(c => `
+      <tr>
+        <td><span class="code-pill">${c.code}</span></td>
+        <td>${c.assignedTo}</td>
+        <td>${c.used ? "✅ Ishlatilgan" : "⏳ Kutilmoqda"}</td>
+        <td>${c.used ? `${c.usedBy} (${c.usedAt})` : "—"}</td>
+      </tr>
+    `).join("");
+
+    const users = getEmailUsers();
+    const userBody = document.getElementById("emailUsersTableBody");
+    if (!users.length) {
+      userBody.innerHTML = `<tr><td colspan="2" class="muted">Hali email bilan kirganlar yo‘q.</td></tr>`;
+    } else {
+      userBody.innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.email}</td>
+        </tr>
+      `).join("");
+    }
+  }
+
+  function applyTheme(mode) {
+    const dark = mode === "dark";
+    document.body.classList.toggle("dark", dark);
+    document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
+    document.getElementById("themeText").textContent = dark ? "Sun" : "Moon";
+    localStorage.setItem("lexihub_theme", mode);
+  }
+
+  function toggleTheme() {
+    const dark = document.body.classList.contains("dark");
+    applyTheme(dark ? "light" : "dark");
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+  }
+
+  function matchesQuery(text, q) {
+    return text.toLowerCase().includes(q.toLowerCase());
+  }
+
+  function renderCards(list, targetId, countId) {
+    const q = document.getElementById("searchInput").value.trim();
+    const filtered = list.filter(item =>
+      !q || matchesQuery(`${item.term} ${item.tag} ${item.meaning} ${item.example}`, q)
+    );
+    document.getElementById(countId).textContent = `${filtered.length} items`;
+    const el = document.getElementById(targetId);
+
+    if (!filtered.length) {
+      el.innerHTML = `<p style="color: var(--muted);">No matching items found for "${q}".</p>`;
+      return;
+    }
+
+    el.innerHTML = filtered.map(item => `
+      <div class="item-card">
+        <div class="card-visual"><span>${item.emoji || "📘"}</span></div>
+        <div class="card-body">
+          <div>
+            <div class="item-head">
+              <span class="term">${item.term}</span>
+              <span class="tag">${item.tag}</span>
+            </div>
+            <div class="meaning">${item.meaning}</div>
+            <div class="example">"${item.example}"</div>
+          </div>
+          <button class="speak-btn" onclick="pronounce('${item.term.replace(/'/g, "\\'")}')">🔊 Pronunciation</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderIrregulars() {
+    const q = document.getElementById("searchInput").value.trim();
+    const filtered = DATA.irregulars.filter(row =>
+      !q || matchesQuery(`${row.v1} ${row.v2} ${row.v3} ${row.meaning}`, q)
+    );
+    document.getElementById("irregularsCount").textContent = `${filtered.length} verbs`;
+    const body = document.getElementById("irregularsBody");
+
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">No matching verbs found.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = filtered.map(row => `
+      <tr>
+        <td><strong>${row.v1}</strong></td>
+        <td>${row.v2}</td>
+        <td>${row.v3}</td>
+        <td>${row.meaning}</td>
+        <td>
+          <button class="speak-btn" onclick="pronounce('${row.v1}, ${row.v2}, ${row.v3}')">🔊 Listen</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderCards(DATA.words, "wordsList", "wordsCount");
+    renderCards(DATA.idioms, "idiomsList", "idiomsCount");
+    renderCards(DATA.collocations, "collocationsList", "collocationsCount");
+    renderCards(DATA.phrasals, "phrasalsList", "phrasalsCount");
+    renderIrregulars();
+  }
+
+  applyTheme(localStorage.getItem("lexihub_theme") || "light");
+  refreshSessionUI();
+  renderAll();
+</script>
+</body>
+</html>
